@@ -127,15 +127,15 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 ## Do's and Don'ts
 
 - Sí: un problema por pantalla; pistas pedidas por el estudiante; casos de prueba verificados antes de publicar.
-- Sí: C# corto, para leer y trazar en papel.
-- No: pseudocódigo en ejemplos; ejercicios que pidan dibujar diagramas de flujo; mencionar el editor de código.
+- Sí: C# corto, para leer y trazar.
+- No: pseudocódigo en ejemplos; ejercicios que pidan dibujar diagramas de flujo.
 - No: bloques largos de teoría a la vista; emojis como íconos; sombras duras; texto degradado.
 
-## Ajustes de noviembre (v3)
-- Claro más grisáceo: paper #e3eaf5, card #f8faff, field #e9eff9 (campos dentro de tarjetas), line #bac7dc. Nada de blanco sobre blanco.
-- Tema: solo claro y oscuro (sin "sistema" en el selector; sin elección sigue al sistema).
-- Barra superior sin nombre; el ayudante va en el pie con avatar ER, nombre grande y badges con acento (primary, sky, amber, green).
-- Portada: contenido hasta 1360 px, fila de tres fichas (ejemplo, preguntas, problemas), tarjetas más anchas.
-- Fondo lateral: tres capas de símbolos (azul, naranja, celeste) y resplandor suave, solo fuera de la columna central.
-- "Lo resolví" solo dentro del problema (en Fundamentos, en la pestaña Problema).
-- Los ejemplos usan nombres ficticios (Camila), nunca el del ayudante.
+## Decisiones vigentes
+- Claro grisáceo: paper #e3eaf5, card #f8faff, field #e9eff9 (campos dentro de tarjetas), line #bac7dc. Nunca blanco sobre blanco.
+- Tema: solo claro y oscuro; sin elección sigue al sistema.
+- Barra superior con la marca y la navegación; el ayudante aparece en el pie, en una línea discreta, junto a badges con acento.
+- Portada: contenido hasta 1360 px, fila de tres fichas (ejemplo, preguntas, problemas) y tarjetas anchas.
+- Fondo lateral: símbolos de código en tres capas (azul, naranja, celeste) y un resplandor suave, solo fuera de la columna central.
+- "Lo resolví" vive dentro del problema (en Fundamentos, en la pestaña Problema). Cada problema tiene una caja "Tu código" que se guarda en el navegador.
+- Los ejemplos usan nombres ficticios, nunca el del ayudante.

@@ -1,5 +1,4 @@
 /* Ayudantías de Algoritmos — estilos compartidos. Ver DESIGN.md.
-   Norte: "El taller de ideas". Verde profundo tipo editor de código. Un ejercicio a la vez.
    Movimiento: solo transform y opacity, ease-out fuerte, todo bajo 300 ms. */
 :root{
   --paper:#e3eaf5; --card:#f8faff; --field:#e9eff9; --line:#bac7dc; --code:#d9e4f3;
@@ -95,7 +94,6 @@ footer{align-items:center}
 
 /* ---------- Componentes comunes ---------- */
 .chip{display:inline-block; font:600 12px/1.2 var(--body); padding:4px 10px; border-radius:999px; background:var(--primary-soft); color:var(--ptext); margin-bottom:10px}
-.chip.exam{background:var(--warn-soft); color:var(--warn-ink); margin:0}
 .chip.soon{background:transparent; border:1px solid var(--line); color:var(--muted); margin:0}
 .bar{position:relative; flex:1; height:8px; border-radius:999px; background:var(--primary-soft); overflow:hidden; min-width:70px}
 .bar i{position:absolute; inset:0; background:var(--primary); transform-origin:left; transform:scaleX(var(--p,0)); transition:transform .24s var(--ease-out)}
@@ -113,26 +111,12 @@ table{border-collapse:collapse; width:100%; font-size:14px}
 th,td{border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; font-variant-numeric:tabular-nums}
 th{background:var(--primary-soft); font:600 13px var(--display)}
 .note{margin:12px 0 0; padding:10px 14px; background:var(--primary-soft); border-radius:12px; font-size:15px}
-.io{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0}
-.io div{background:var(--primary-soft); border-radius:12px; padding:10px 14px; font-size:14.5px}
-.io b{display:block; font:600 14px var(--display); color:var(--ptext)}
-@media (max-width:560px){.io{grid-template-columns:1fr}}
 .try,.meta{font-size:14px; color:var(--muted)}
 .meta{margin:12px 0 0} .meta b{color:var(--ink)}
 .sol h4,.reveal-body h4{font-size:1rem; margin:14px 0 4px; color:var(--ptext)}
-svg.flow{width:100%; height:auto; max-width:420px; display:block; margin:12px auto}
-svg.flow .term{fill:var(--primary-soft); stroke:var(--ptext); stroke-width:2}
-svg.flow .io-s{fill:var(--card); stroke:var(--ink); stroke-width:2}
-svg.flow .proc{fill:var(--card); stroke:var(--ptext); stroke-width:2}
-svg.flow .dec{fill:var(--sun-soft); stroke:var(--sun-ink); stroke-width:2}
-svg.flow text{fill:var(--ink); font:600 13px var(--mono); text-anchor:middle}
-svg.flow text.lbl{font:600 12px var(--display); fill:var(--muted)}
-svg.flow line,svg.flow path.ln{stroke:var(--muted); stroke-width:2; fill:none}
-svg.flow marker path{fill:var(--muted)}
 
 /* ---------- Portada ---------- */
 .hero{display:grid; grid-template-columns:minmax(0,1fr); gap:32px; align-items:start}
-@media (min-width:1000px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .hero .hi{display:inline-flex; font:600 14px var(--display); color:var(--ptext); background:var(--primary-soft); padding:6px 14px; border-radius:999px; margin:0 0 16px}
 .hero h1{font-size:clamp(2rem,4vw,3.1rem); font-weight:700; max-width:20ch}
 .hero .lead{font-size:18px; color:var(--muted); margin:14px 0 0; max-width:52ch}
@@ -166,7 +150,7 @@ details.more .m-close,details.more[open] .m-open{display:none} details.more[open
 .more-list li{display:flex; justify-content:space-between; gap:12px; margin:0; padding:6px 0; border-top:1px solid var(--line); font-size:14px}
 .more-list small{color:var(--muted); white-space:nowrap; font-size:12px}
 
-/* ---------- Semana: un ejercicio a la vez ---------- */
+/* ---------- Semana: pasos, pestañas y problemas ---------- */
 .week-head .crumb{font:600 13px var(--body); color:var(--muted); margin:0 0 6px}
 .week-head h1{font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700}
 .stepper{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 18px}
@@ -228,7 +212,9 @@ details.more .m-close,details.more[open] .m-open{display:none} details.more[open
 /* ---------- Pantallas angostas ---------- */
 @media (max-width:760px){
   .topbar{gap:8px 12px}
-  .links{order:3; width:100%; overflow-x:auto}
+  .brand{flex:1 1 100%; margin-right:0}
+  .links{order:2; flex:1; overflow-x:auto; scrollbar-width:none} .links::-webkit-scrollbar{display:none}
+  .theme{order:3; margin-left:auto}
   .dd{position:static}
   .dd-panel{left:12px; right:12px; width:auto}
   .prob,.pane{padding:20px}
@@ -243,13 +229,6 @@ details.more .m-close,details.more[open] .m-open{display:none} details.more[open
 .pane .hints{margin-top:14px}
 
 .hero{display:grid; grid-template-columns:minmax(0,1fr); gap:28px; align-items:center}
-@media (min-width:1000px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-.snippet{margin:0; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; transition:opacity .3s var(--ease-out), transform .3s var(--ease-out)}
-.snippet figcaption{display:flex; align-items:center; gap:6px; padding:12px 16px; border-bottom:1px solid var(--line); font:500 13px var(--mono); color:var(--muted)}
-.snippet figcaption span{width:10px; height:10px; border-radius:50%; background:var(--line)}
-.snippet figcaption span:first-child{background:var(--warn)} .snippet figcaption span:nth-child(2){background:var(--sun)} .snippet figcaption span:nth-child(3){background:var(--primary); margin-right:8px}
-.snippet pre{margin:0; border:0; border-radius:0; background:none; padding:20px 24px; font-size:16px; line-height:1.8}
-@starting-style{.snippet{opacity:0; transform:translateY(12px)}}
 
 /* ---------- Preguntas y ejemplo ---------- */
 .quiz .qtext{font:600 19px/1.4 var(--display); margin:0 0 12px}
@@ -279,7 +258,7 @@ h4.ln{font:600 14px var(--body); color:var(--muted); margin:14px 0 2px}
 .panel .next-card{background:var(--field)}
 .pane .quiz{padding:0}
 
-/* ---------- Íconos, marca personal y fondo ---------- */
+/* ---------- Íconos y fondo ---------- */
 .i{width:1.15em; height:1.15em; flex:none; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .btn{display:inline-flex; align-items:center; gap:8px}
 .pill{display:inline-flex; align-items:center; gap:7px; justify-content:center}
@@ -298,7 +277,7 @@ h4.ln{font:600 14px var(--body); color:var(--muted); margin:14px 0 2px}
 .hero h1 em{font-style:normal; color:var(--ptext)}
 .topbar{gap:14px}
 
-/* ---------- Ajustes: fichas, relleno y portada ancha ---------- */
+/* ---------- Portada: fichas y tarjetas anchas ---------- */
 .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:36px 0 0}
 .feat{display:flex; align-items:flex-start; gap:14px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:18px;
   transition:opacity .24s var(--ease-out), transform .24s var(--ease-out); transition-delay:calc(var(--i,0) * 60ms)}
@@ -311,7 +290,7 @@ h4.ln{font:600 14px var(--body); color:var(--muted); margin:14px 0 2px}
 .soon-card{background:var(--card)}
 .soon-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 
-/* ---------- Código del estudiante y tarjetas equilibradas ---------- */
+/* ---------- Caja de código y tarjetas equilibradas ---------- */
 .code-note{margin:0 0 12px; color:var(--muted); font-size:15px}
 .code-in{display:block; width:100%; min-height:240px; resize:vertical; padding:14px 16px; background:var(--code); color:var(--ink); border:1px solid var(--line); border-radius:12px; font:400 15px/1.6 var(--mono); tab-size:4}
 .code-in::placeholder{color:var(--muted)}
@@ -325,3 +304,24 @@ h4.ln{font:600 14px var(--body); color:var(--muted); margin:14px 0 2px}
 .step:has(.code-in) .prob{display:flex; flex-direction:column}
 .step:has(.code-in) .prob .done-btn{margin-top:auto; align-self:flex-start}
 .step:has(.code-in) .prob .meta{margin-bottom:20px}
+
+/* ---------- Móvil ---------- */
+@media (max-width:640px){
+  .topbar{padding:10px 16px} .brand{font-size:16px} .lnk{padding:7px 11px; font-size:14.5px}
+  .content{padding-top:22px}
+  .hero h1{font-size:2.15rem}
+  .stepper{gap:6px; margin:16px 0 14px} .pill{height:38px; min-width:38px; padding:0 13px; font-size:14px} .pill svg{display:none}
+  .tabs{padding:0 6px; justify-content:space-between; gap:0} .tab{padding:14px 5px; font-size:14px} .tab svg{display:none} .tab::after{left:4px; right:4px}
+  .pane{padding:18px 16px 20px} .ex-body{padding:16px} .prob{padding:20px 18px}
+  .code-in{min-height:200px; font-size:14px}
+  footer{flex-direction:column; align-items:flex-start; gap:14px; margin-top:32px}
+  .badges{justify-content:flex-start}
+  .week-head h1{font-size:1.65rem}
+  .ctx-head{padding:12px 16px} .ctx-body{padding:14px 16px 18px}
+  .opt{padding:11px 12px; gap:12px; font-size:15.5px}
+  .quiz .qtext{font-size:18px}
+  .next-card b{font-size:21px}
+}
+
+.notes-inline{display:none}
+@media (max-width:999px){.notes-card{display:none} .notes-inline{display:block}}
