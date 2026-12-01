@@ -2,29 +2,33 @@
 name: Ayudantías de Algoritmos
 description: Recursos de las ayudantías de cátedra de Algoritmos y Lógica de Programación (UTEQ). Ejemplo en C#, preguntas con opciones y problemas con pistas. Azul marino sobre blanco azulado.
 colors:
-  paper: "#f2f6fc"
-  card: "#fcfeff"
-  line: "#d3dbe8"
-  ink: "#0f1e3b"
-  muted: "#4a5872"
-  primary: "#153780"
+  paper: "#e8dcc9"
+  card: "#f7f1e6"
+  field: "#efe6d5"
+  line: "#cbbca3"
+  ink: "#0f2240"
+  muted: "#59586a"
+  primary: "#0f2d56"
   primary-ink: "#ffffff"
-  primary-soft: "#ddebfe"
-  sun: "#f7cc4b"
-  sun-soft: "#fff2bd"
-  sun-ink: "#594414"
-  warn: "#d55c13"
-  ok-bg: "#d5f5da"
+  primary-soft: "#d3dcea"
+  accent: "#f05a28"
+  accent-soft: "#fddccd"
+  accent-ink: "#8a2f0e"
+  accent-text: "#c4400f"
+  sun: "#f5b941"
+  ok-bg: "#d5f0dc"
   ok-ink: "#1b552c"
   bad-bg: "#ffe2de"
   bad-ink: "#892122"
-  dark-paper: "#050d1c"
-  dark-card: "#0d182d"
-  dark-line: "#22304a"
-  dark-ink: "#eaeff5"
-  dark-muted: "#a6b6cb"
-  dark-primary: "#86bfff"
-  dark-primary-soft: "#172a4e"
+  dark-paper: "#040a14"
+  dark-card: "#0a1424"
+  dark-field: "#101d33"
+  dark-line: "#1d2d48"
+  dark-ink: "#f3ead9"
+  dark-muted: "#aab4c8"
+  dark-primary: "#e8dcc9"
+  dark-primary-soft: "#122542"
+  dark-accent: "#ff7a4a"
 typography:
   display:
     fontFamily: Space Grotesk
@@ -74,14 +78,14 @@ components:
 
 ## Overview
 
-**North Star: "El taller de ideas".** Una mesa de trabajo limpia con aire de cuaderno: azul marino sobre fondos azulados muy claros. Cada semana sigue el mismo recorrido: un ejemplo en C#, preguntas con opciones y dos problemas (el segundo, más difícil). Sin diagramas de flujo para dibujar y sin pseudocódigo en los ejemplos.
+**North Star: "El taller de ideas".** Una mesa de trabajo limpia con aire de cuaderno: azul marino y mandarina sobre arena. Cada semana sigue el mismo recorrido: un ejemplo en C#, preguntas con opciones y dos problemas (el segundo, más difícil). Sin diagramas de flujo para dibujar y sin pseudocódigo en los ejemplos.
 
 ## Colors
 
-Azul marino (`primary`) sobre fondos azulados muy claros; en oscuro, azul cielo sobre azul noche. Selector de tema visible (Auto, Claro, Oscuro).
+Azul marino (`primary`) sobre arena, con mandarina como acento; en oscuro, arena sobre azul noche. Selector de tema visible (Claro, Oscuro).
 
 - **Azul marino:** acción y progreso (paso actual, botones, barras, subrayado de pestañas). Sobre azul marino va texto blanco; en oscuro, texto oscuro.
-- **Amarillo:** solo pistas. **Verde y rojo suave:** solo respuestas correctas e incorrectas en las preguntas. **Naranja:** punto decorativo de la marca.
+- **Mandarina:** acentos y pistas (palabra destacada del título, número y fondo de las pistas, subrayado de pestañas, barras de progreso, punto de la marca). **Verde y rojo suave:** solo respuestas correctas e incorrectas en las preguntas. **Naranja:** punto decorativo de la marca.
 - Contraste de texto ≥ 4.5:1 en ambos temas.
 
 **Regla Tool-Color.** El color indica función, no decora.
@@ -132,7 +136,7 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 - No: bloques largos de teoría a la vista; emojis como íconos; sombras duras; texto degradado.
 
 ## Decisiones vigentes
-- Claro grisáceo: paper #e3eaf5, card #f8faff, field #e9eff9 (campos dentro de tarjetas), line #bac7dc. Nunca blanco sobre blanco.
+- Claro: arena (paper #e8dcc9) con tarjetas crema (#f7f1e6) y campos (#efe6d5) más oscuros que la tarjeta. Nunca blanco sobre blanco.
 - Tema: solo claro y oscuro; sin elección sigue al sistema.
 - Barra superior con la marca y la navegación; el ayudante aparece en el pie, en una línea discreta, junto a badges con acento.
 - Portada: contenido hasta 1360 px, fila de tres fichas (ejemplo, preguntas, problemas) y tarjetas anchas.
