@@ -103,9 +103,9 @@ footer{align-items:center}
 .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
 .btn:active,.done-btn:active,.more-hint:active,.reveal:active,.pill:active{transform:scale(.97)}
 .btn[disabled]{opacity:.35; cursor:default}
-code{font-family:var(--mono); font-size:.9em; background:var(--code); border:1px solid var(--line); padding:1px 6px; border-radius:6px}
+code{font-family:var(--mono); font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0; white-space:nowrap; font-size:.9em; background:var(--code); border:1px solid var(--line); padding:1px 6px; border-radius:6px}
 pre{font:400 14px/1.55 var(--mono); background:var(--code); border:1px solid var(--line); border-radius:12px; padding:12px 14px; overflow-x:auto; margin:10px 0; tab-size:2}
-pre code{background:none; border:0; padding:0; font-size:inherit}
+pre code{background:none; border:0; padding:0; font-size:inherit; white-space:pre}
 .tbl{overflow-x:auto; margin:10px 0}
 table{border-collapse:collapse; width:100%; font-size:14px}
 th,td{border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; font-variant-numeric:tabular-nums}

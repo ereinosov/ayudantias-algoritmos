@@ -25,8 +25,8 @@
      "f": "30 nov – 6 dic",
      "exam": false,
      "free": false,
-     "ready": false,
-     "total": 0
+     "ready": true,
+     "total": 3
     },
     {
      "n": 7,

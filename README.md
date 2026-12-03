@@ -38,7 +38,8 @@
 |---|---|
 | **Fundamentos** | Lo esencial de las semanas 1 a 4 en cuatro temas cortos: pensar antes de programar, tipos de datos, evaluar expresiones y encontrar errores. |
 | **Semana 5** | Estructuras condicionales. |
-| **Semanas 6 a 18** | Próximamente. Se publican a medida que avanza el curso. |
+| **Semana 6** | Estructuras repetitivas, con la presentación de clase (`semana-06/clase/`). |
+| **Semanas 7 a 18** | Próximamente. Se publican a medida que avanza el curso. |
 
 Cada semana sigue el mismo recorrido:
 
@@ -63,9 +64,13 @@ ayudantias-algoritmos/
 ├── index.html              Portada
 ├── fundamentos/            Unidad 1 resumida
 ├── semana-05/              Estructuras condicionales
+├── semana-06/              Estructuras repetitivas
+│   └── clase/              Presentación de clase (diapositivas)
 ├── assets/
 │   ├── style.css           Estilos y tema claro/oscuro
-│   └── app.js              Navegación, preguntas, pistas y progreso
+│   ├── app.js              Navegación, preguntas, pistas y progreso
+│   ├── slides.css          Estilos de las presentaciones de clase
+│   └── slides.js           Navegación, cronómetro e índice de las presentaciones
 └── DESIGN.md               Sistema de diseño (colores, tipografía, movimiento)
 ```
 
