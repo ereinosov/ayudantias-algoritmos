@@ -26,7 +26,7 @@
      "exam": false,
      "free": false,
      "ready": true,
-     "total": 3
+     "total": 5
     },
     {
      "n": 7,

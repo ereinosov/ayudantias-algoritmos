@@ -31,13 +31,12 @@
 
 <main class="deck">
 
-<!-- 1 · Bienvenida -->
 <section class="slide" data-title="Bienvenida">
   <div class="body cover">
     <div class="center">
       <span class="chip" style="align-self:flex-start">Ayudantía de Algoritmos · Semana 6</span>
-      <h1 style="margin-top:1rem">Bienvenidos.<br>Hoy aprendemos a <em>repetir</em></h1>
-      <p class="lead">Ciclos: cómo hacer que el programa repita solo.</p>
+      <h1 style="margin-top:1rem">Estructuras<br><em>repetitivas</em></h1>
+      <p class="lead">while, for y do-while: hacer que el programa repita solo.</p>
       <div class="meta"><span class="chip comp">Eduardo Reinoso · Ayudante de cátedra</span></div>
     </div>
     <div class="card navy fig">
@@ -50,38 +49,15 @@
   </div>
 </section>
 
-<!-- 2 · Índice -->
 <section class="slide" data-title="Índice">
   <header class="sh"><span class="chip">Introducción</span><span class="sec">Semana 6</span></header>
   <h2>Índice</h2>
-  <div class="body c3 rows"><button type="button" class="card idx-card" data-go="3"><span class="num w">1</span><span class="idx-t">El ciclo while</span><span class="idx-n">Diapositiva 3</span></button><button type="button" class="card idx-card" data-go="6"><span class="num">2</span><span class="idx-t">Problema 1: tabla de multiplicar</span><span class="idx-n">Diapositiva 6</span></button><button type="button" class="card idx-card" data-go="8"><span class="num s">3</span><span class="idx-t">Contador, acumulador y valor de parada</span><span class="idx-n">Diapositiva 8</span></button><button type="button" class="card idx-card" data-go="9"><span class="num w">4</span><span class="idx-t">for y do-while</span><span class="idx-n">Diapositiva 9</span></button><button type="button" class="card idx-card" data-go="10"><span class="num">5</span><span class="idx-t">Caso: caja de la cafetería</span><span class="idx-n">Diapositiva 10</span></button><button type="button" class="card idx-card" data-go="12"><span class="num s">6</span><span class="idx-t">Cierre</span><span class="idx-n">Diapositiva 12</span></button></div>
+  <div class="body c3 rows"><button type="button" class="card idx-card" data-go="3"><span class="num w">1</span><span class="idx-t">El ciclo while</span><span class="idx-n">Diapositiva 3</span></button><button type="button" class="card idx-card" data-go="4"><span class="num ">2</span><span class="idx-t">Problema 1: factorial</span><span class="idx-n">Diapositiva 4</span></button><button type="button" class="card idx-card" data-go="6"><span class="num s">3</span><span class="idx-t">Problema 2: invertir un número</span><span class="idx-n">Diapositiva 6</span></button><button type="button" class="card idx-card" data-go="8"><span class="num w">4</span><span class="idx-t">for y do-while</span><span class="idx-n">Diapositiva 8</span></button><button type="button" class="card idx-card" data-go="9"><span class="num ">5</span><span class="idx-t">Menú y adivina el número</span><span class="idx-n">Diapositiva 9</span></button><button type="button" class="card idx-card" data-go="12"><span class="num s">6</span><span class="idx-t">Cierre</span><span class="idx-n">Diapositiva 12</span></button></div>
 </section>
 
-<!-- 3 -->
-<section class="slide" data-title="¿Del 1 al 100?">
-  <header class="sh"><span class="chip">Primer vistazo</span><span class="sec">Ciclo while</span></header>
-  <h2>Muestra los números <em>del 1 al 100</em>. ¿Cómo lo harías?</h2>
-  <div class="body c2">
-    <div class="codebox"><span class="cap">Sin ciclo</span><pre class="code"><code>Console.WriteLine(1);
-Console.WriteLine(2);
-Console.WriteLine(3);
-Console.WriteLine(4);
-   ⋮     97 líneas más
-Console.WriteLine(100);</code></pre></div>
-    <div class="codebox"><span class="cap">Con ciclo</span><pre class="code"><code>int i = 1;
-while (i &lt;= 100)
-{
-    Console.WriteLine(i);
-    i++;
-}</code></pre></div>
-  </div>
-  <p class="big frag" style="flex:none">100 líneas pasaron a 5. Y si piden hasta 1000, cambias <span class="hl">un solo número</span>.</p>
-</section>
-
-<!-- 2 -->
 <section class="slide" data-title="while y sus tres piezas">
-  <header class="sh"><span class="chip">Teoría</span><span class="sec">Ciclo while</span></header>
-  <h2><em>while</em> significa «mientras»: si se cumple, repite</h2>
+  <header class="sh"><span class="chip">Repaso</span><span class="sec">Ciclo while</span></header>
+  <h2><em>while</em> repite mientras la condición sea <em>true</em></h2>
   <div class="body c21">
     <pre class="code xl"><code class="ln m1">int i = 1;</code>
 <code class="ln m2">while (i &lt;= 5)</code>
@@ -90,103 +66,105 @@ while (i &lt;= 100)
 <code class="ln m3">    i++;</code>
 <code>}</code></pre>
     <div class="col" style="justify-content:center">
-      <div class="card warn frag"><div class="row"><span class="num w">1</span><div><p class="big" style="font-size:1.7rem">¿Dónde empiezo?</p><p class="sm">Se le da valor antes del ciclo.</p></div></div></div>
-      <div class="card frag" style="background:var(--primary-soft);border-color:transparent"><div class="row"><span class="num">2</span><div><p class="big" style="font-size:1.7rem">¿Hasta cuándo sigo?</p><p class="sm">Si da <b>false</b>, sale del ciclo.</p></div></div></div>
-      <div class="card sun frag"><div class="row"><span class="num s">3</span><div><p class="big" style="font-size:1.7rem">¿Cómo avanzo?</p><p class="sm">Algo cambia en cada vuelta.</p></div></div></div>
+      <div class="card warn frag"><div class="row"><span class="num w">1</span><div><p class="big" style="font-size:1.7rem">Inicio</p><p class="sm">La variable recibe su valor antes del ciclo.</p></div></div></div>
+      <div class="card frag" style="background:var(--primary-soft);border-color:transparent"><div class="row"><span class="num">2</span><div><p class="big" style="font-size:1.7rem">Condición</p><p class="sm">Si da <b>false</b>, sale del ciclo.</p></div></div></div>
+      <div class="card sun frag"><div class="row"><span class="num s">3</span><div><p class="big" style="font-size:1.7rem">Avance</p><p class="sm">Algo cambia en cada vuelta; si no, nunca termina.</p></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- 3 -->
-<section class="slide" data-title="Prueba de escritorio">
-  <header class="sh"><span class="chip">Ejemplo</span><span class="sec">Ciclo while</span></header>
-  <h2>Sigamos el ciclo <em>vuelta por vuelta</em></h2>
-  <div class="body c2">
-    <pre class="code xl"><code>int i = 1;
-while (i &lt;= 5)
-{
-    Console.WriteLine(i);
-    i++;
-}</code></pre>
-    <div class="col">
-      <table class="trace compact">
-        <tr><th>i</th><th>¿i &lt;= 5?</th><th>muestra</th></tr>
-        <tr class="frag"><td>1</td><td>sí</td><td>1</td></tr>
-        <tr class="frag"><td>2</td><td>sí</td><td>2</td></tr>
-        <tr class="frag"><td>3</td><td>sí</td><td>3</td></tr>
-        <tr class="frag"><td>4</td><td>sí</td><td>4</td></tr>
-        <tr class="frag"><td>5</td><td>sí</td><td>5</td></tr>
-        <tr class="frag end"><td>6</td><td>no</td><td>sale</td></tr>
-      </table>
-      <p class="big frag">¿Cuánto vale <code>i</code> al terminar? <span class="hl">6</span>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 4 -->
-<section class="slide" data-title="Tu turno 1: tabla de multiplicar">
+<section class="slide" data-title="Problema 1: factorial">
   <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 1</span><div class="timer" data-min="10"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="10:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
   <div class="body c21">
     <div class="col">
-      <h2 style="font-size:3.4rem">Tabla de <em>multiplicar</em></h2>
-      <p class="big">Lee un número <b>n</b> y muestra su tabla del 1 al 10.</p>
-      <pre class="code" style="flex:none"><code>n = 3
-3 x 1 = 3
-3 x 2 = 6
-   ⋮
-3 x 10 = 30</code></pre>
+      <h2 style="font-size:3.4rem"><em>Factorial</em> de un número</h2>
+      <p class="big">Lee un entero <b>n</b> (mayor o igual que 0) y muestra <b>n!</b>, el producto de 1 hasta n.</p>
+      <pre class="code" style="flex:none"><code>5! = 5 x 4 x 3 x 2 x 1 = 120
+0! = 1</code></pre>
     </div>
-    <div class="card navy center" style="gap:1.1rem">
-      <p class="big">Lápiz y papel</p>
-      <p class="mid">Hay <span class="hl">más de una forma</span> de resolverlo.</p>
-      <p class="sm" style="margin-top:.4rem">Practicas: contador y while.</p>
+    <div class="card navy center" style="gap:.9rem">
+      <p class="big">Casos de prueba</p>
+      <p class="mid">0 → <b>1</b></p><p class="mid">3 → <b>6</b></p><p class="mid">5 → <b>120</b></p><p class="mid">10 → <b>3628800</b></p>
     </div>
   </div>
 </section>
 
-<!-- 5 -->
-<section class="slide" data-title="Soluciones: tabla de multiplicar">
+<section class="slide" data-title="Solución: factorial">
   <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 1</span></header>
-  <h2>Dos formas de <em>la misma tabla</em></h2>
+  <h2>Subiendo o bajando, <em>el mismo resultado</em></h2>
   <div class="body c2">
-    <div class="codebox"><span class="cap">A: el contador es el multiplicador</span><pre class="code xs"><code>int n = int.Parse(Console.ReadLine());
+    <div class="codebox"><span class="cap">A: de 1 hasta n</span><pre class="code xs"><code>int n = int.Parse(Console.ReadLine());
+long f = 1;
 int i = 1;
-while (i &lt;= 10)
+while (i &lt;= n)
 {
-    int r = n * i;
-    Console.WriteLine(n + " x " + i + " = " + r);
+    f *= i;
     i++;
-}</code></pre></div>
-    <div class="codebox"><span class="cap">B: sumando n una y otra vez</span><pre class="code xs"><code>int n = int.Parse(Console.ReadLine());
-int r = 0;
-int i = 1;
-while (i &lt;= 10)
+}
+Console.WriteLine(f);</code></pre></div>
+    <div class="codebox"><span class="cap">B: de n hasta 1</span><pre class="code xs"><code>int n = int.Parse(Console.ReadLine());
+long f = 1;
+int i = n;
+while (i &gt; 1)
 {
-    r += n;
-    Console.WriteLine(n + " x " + i + " = " + r);
-    i++;
-}</code></pre></div>
+    f *= i;
+    i--;
+}
+Console.WriteLine(f);</code></pre></div>
   </div>
-  <p class="big frag" style="flex:none">Comparemos: ¿qué pasa si olvidas <code>i++</code>? ¿Y si <code>i</code> empieza en 0?</p>
+  <p class="big frag" style="flex:none">Un producto empieza en <span class="hl">1</span>, no en 0: con 0 todo daría 0. Y 13! ya no cabe en <code>int</code>, por eso <code>long</code>.</p>
 </section>
 
-<!-- 6 -->
-<section class="slide" data-title="Contador, acumulador y valor de parada">
-  <header class="sh"><span class="chip">Teoría</span><span class="sec">Herramientas del ciclo</span></header>
-  <h2>Tres ideas que verás <em>en todos lados</em></h2>
-  <div class="body c3">
-    <div class="card warn center frag" style="gap:.7rem"><span class="tag" style="color:inherit">Contador</span><p class="big">¿Cuántas veces?</p><pre class="code xs" style="flex:none"><code>cantidad++;</code></pre><p class="mid">Cuenta billetes en un fajo.</p></div>
-    <div class="card navy center frag" style="gap:.7rem"><span class="tag" style="color:inherit">Acumulador</span><p class="big">¿Cuánto llevo?</p><pre class="code xs" style="flex:none;background:var(--card);color:var(--ink)"><code>total += valor;</code></pre><p class="mid">Suma lo que vale cada billete. Empieza en <b>0</b> (si multiplicas, en <b>1</b>).</p></div>
-    <div class="card sun center frag" style="gap:.7rem"><span class="tag" style="color:inherit">Valor de parada</span><p class="big">¿Cuándo paro?</p><pre class="code xs" style="flex:none"><code>while (n != 0)</code></pre><p class="mid">Un valor especial avisa «ya terminé». No se cuenta ni se suma.</p><p class="sm">En los libros se le llama <b>centinela</b>.</p></div>
+<section class="slide" data-title="Problema 2: invertir un número">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 2</span><div class="timer" data-min="10"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="10:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem"><em>Invertir</em> un número</h2>
+      <p class="big">Lee un entero positivo <b>n</b> y muestra el número al revés.</p>
+      <pre class="code" style="flex:none"><code>12345  →  54321
+  120  →  21</code></pre>
+    </div>
+    <div class="card navy center" style="gap:1rem">
+      <p class="big">Lápiz y papel</p>
+      <p class="mid frag"><b>n % 10</b> da el último dígito.</p>
+      <p class="mid frag"><b>n / 10</b> lo quita.</p>
+    </div>
   </div>
 </section>
 
-<!-- 7 -->
+<section class="slide" data-title="Solución: invertir un número">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 2</span></header>
+  <h2>Cada vuelta suma <em>un dígito al final</em></h2>
+  <div class="body c2">
+    <pre class="code xs"><code>int n = int.Parse(Console.ReadLine());
+int invertido = 0;
+while (n &gt; 0)
+{
+    int digito = n % 10;
+    invertido = invertido * 10 + digito;
+    n = n / 10;
+}
+Console.WriteLine(invertido);</code></pre>
+    <div class="col">
+      <table class="trace compact">
+        <tr><th>n</th><th>dígito</th><th>invertido</th></tr>
+        <tr class="frag"><td>12345</td><td>5</td><td>5</td></tr>
+        <tr class="frag"><td>1234</td><td>4</td><td>54</td></tr>
+        <tr class="frag"><td>123</td><td>3</td><td>543</td></tr>
+        <tr class="frag"><td>12</td><td>2</td><td>5432</td></tr>
+        <tr class="frag"><td>1</td><td>1</td><td>54321</td></tr>
+        <tr class="frag end"><td>0</td><td>sale</td><td>54321</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="big frag" style="flex:none"><code>invertido * 10</code> desplaza lo que ya tienes un lugar; luego se agrega el dígito nuevo.</p>
+</section>
+
 <section class="slide" data-title="for, while y do-while">
-  <header class="sh"><span class="chip">Teoría</span><span class="sec">Otros ciclos</span></header>
-  <h2>El mismo ciclo, <em>tres disfraces</em></h2>
+  <header class="sh"><span class="chip">Ciclos</span><span class="sec">for y do-while</span></header>
+  <h2>El mismo ciclo, <em>tres formas</em></h2>
   <div class="body c3">
-    <div class="codebox"><span class="cap">for: sé cuántas vueltas</span><pre class="code md"><code>for (int i = 1; i &lt;= 5; i++)
+    <div class="codebox"><span class="cap">for: sabes cuántas vueltas</span><pre class="code md"><code>for (int i = 1; i &lt;= 5; i++)
 {
     Console.WriteLine(i);
 }</code></pre></div>
@@ -203,85 +181,97 @@ do
     i++;
 } while (i &lt;= 5);</code></pre></div>
   </div>
-  <p class="big frag" style="flex:none"><span class="chip turno" style="font-size:1rem">Tu turno · 3 min</span> Reescribe la tabla de multiplicar con <span class="hl">for</span>.</p>
+  <p class="big frag" style="flex:none">El <b>for</b> junta inicio, condición y avance en una línea. El <b>do-while</b> pregunta al final y lleva <code>;</code> tras el <code>while</code>.</p>
 </section>
 
-<!-- 8 -->
-<section class="slide" data-title="Tu turno 4: caja de la cafetería">
-  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Caso para resolver</span><span class="sec">Caja de la cafetería</span><div class="timer" data-min="15"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="15:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+<section class="slide" data-title="Menú con do-while">
+  <header class="sh"><span class="chip">Ejemplo</span><span class="sec">do-while</span></header>
+  <h2>Menú de opciones con <em>do-while</em></h2>
   <div class="body c21">
-    <div class="col">
-      <h2 style="font-size:3.2rem">Cierre de caja en la <em>cafetería</em></h2>
-      <p class="big" style="font-size:2.1rem">Se registra el valor de cada venta del día. Cuando el cajero escribe <b>0</b>, cierra la caja.</p>
-      <p class="big" style="font-size:2.1rem">Muestra cuántas ventas hubo, el total vendido y la venta mayor.</p>
-    </div>
-    <div class="col">
-    <div class="card navy center" style="gap:.5rem">
-      <p class="big" style="font-size:1.5rem">Caso de prueba</p>
-      <div class="queue" style="color:var(--ink)"><span class="qb">5</span><span class="qb">12</span><span class="qb">3</span><span class="qb stop">0</span></div>
-      <p class="mid" style="font-size:1.2rem">Ventas: <b>3</b> · Total: <b>20</b> · Mayor: <b>12</b></p>
-    </div>
-    <div class="card sun" style="padding:.8rem 1.2rem"><span class="tag" style="color:inherit">Pistas</span>
-      <ol style="margin:0;padding-left:1.2rem;font-size:1.05rem;line-height:1.35">
-        <li class="frag">¿Qué tres datos vas guardando?</li>
-        <li class="frag">¿Cuenta el 0 como venta?</li>
-        <li class="frag">¿Con qué empieza <code>mayor</code>?</li>
-      </ol></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 -->
-<section class="slide" data-title="Soluciones: caja de la cafetería">
-  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Caja de la cafetería</span></header>
-  <div class="body c2">
-    <div class="codebox"><span class="cap">A: while, leyendo antes y al final</span><pre class="code xxs"><code>int cantidad = 0;
-int total = 0;
-int mayor = 0;
-int venta = int.Parse(Console.ReadLine());
-while (venta != 0)
-{
-    cantidad++;
-    total += venta;
-    if (venta &gt; mayor)
-        mayor = venta;
-    venta = int.Parse(Console.ReadLine());
-}
-Console.WriteLine("Ventas: " + cantidad);
-Console.WriteLine("Total: " + total);
-Console.WriteLine("Mayor: " + mayor);</code></pre></div>
-    <div class="codebox"><span class="cap">B: do-while, una sola lectura (al final van los mismos 3 WriteLine)</span><pre class="code xxs"><code>int cantidad = 0;
-int total = 0;
-int mayor = 0;
-int venta;
+    <pre class="code xxs"><code>int opcion;
 do
 {
-    venta = int.Parse(Console.ReadLine());
-    if (venta != 0)
+    Console.WriteLine("1. Sumar  2. Multiplicar  3. Salir");
+    opcion = int.Parse(Console.ReadLine());
+    if (opcion == 1 || opcion == 2)
     {
-        cantidad++;
-        total += venta;
-        if (venta &gt; mayor)
-            mayor = venta;
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        if (opcion == 1) Console.WriteLine(a + b);
+        else Console.WriteLine(a * b);
     }
-} while (venta != 0);</code></pre></div>
+    else if (opcion != 3)
+        Console.WriteLine("Opción no válida");
+} while (opcion != 3);</code></pre>
+    <div class="col" style="justify-content:center">
+      <div class="card warn frag"><p class="big" style="font-size:1.5rem">El menú se muestra al menos una vez</p><p class="sm">Por eso encaja el do-while.</p></div>
+      <div class="card frag" style="background:var(--primary-soft);border-color:transparent"><p class="big" style="font-size:1.5rem">Se repite mientras no elijan 3</p><p class="sm">La condición va al final.</p></div>
+      <div class="card sun frag"><p class="big" style="font-size:1.5rem">Con while</p><p class="sm">Habría que darle a <b>opcion</b> un valor inicial artificial, como 0.</p></div>
+    </div>
   </div>
-  <p class="mid frag" style="flex:none"><b>Comparemos:</b> ¿cuál lee dos veces? ¿Qué muestra cada una si lo primero es 0?</p>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-title="Cierre">
-  <header class="sh"><span class="chip">Cierre</span><span class="sec">Lo que te llevas</span></header>
-  <h2>Antes de irnos, <em>tres preguntas</em></h2>
+<section class="slide" data-title="Problema 3: adivina el número">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 3</span><div class="timer" data-min="12"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="12:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem">Adivina el <em>número</em></h2>
+      <p class="big">El programa guarda un número secreto (por ejemplo 7). El usuario escribe números hasta acertar.</p>
+      <p class="big">Si falla, indica si el secreto es <b>mayor</b> o <b>menor</b>. Al final muestra los intentos.</p>
+    </div>
+    <div class="card navy center" style="gap:.5rem">
+      <p class="big" style="font-size:1.5rem">Ejemplo</p>
+      <div class="queue" style="color:var(--ink)"><span class="qb">3</span><span class="qb">9</span><span class="qb">7</span></div>
+      <p class="mid" style="font-size:1.2rem">mayor · menor · acertó</p>
+      <p class="mid" style="font-size:1.2rem">Intentos: <b>3</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución: adivina el número">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 3</span></header>
+  <div class="body c2">
+    <div class="codebox"><span class="cap">A: do-while, una sola lectura</span><pre class="code xxs"><code>int secreto = 7;
+int intentos = 0;
+int numero;
+do
+{
+    numero = int.Parse(Console.ReadLine());
+    intentos++;
+    if (numero &lt; secreto)
+        Console.WriteLine("El número es mayor");
+    else if (numero &gt; secreto)
+        Console.WriteLine("El número es menor");
+} while (numero != secreto);
+Console.WriteLine("Intentos: " + intentos);</code></pre></div>
+    <div class="codebox"><span class="cap">B: while, leyendo antes y al final</span><pre class="code xxs"><code>int secreto = 7;
+int intentos = 1;
+int numero = int.Parse(Console.ReadLine());
+while (numero != secreto)
+{
+    if (numero &lt; secreto)
+        Console.WriteLine("El número es mayor");
+    else
+        Console.WriteLine("El número es menor");
+    numero = int.Parse(Console.ReadLine());
+    intentos++;
+}
+Console.WriteLine("Intentos: " + intentos);</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">En A los intentos empiezan en 0; en B en 1, porque la primera lectura ya ocurrió.</p>
+</section>
+
+<section class="slide" data-title="Cuándo usar cada ciclo">
+  <header class="sh"><span class="chip">Cierre</span><span class="sec">Resumen</span></header>
+  <h2>Cuándo usar <em>cada ciclo</em></h2>
   <div class="body c3">
-    <div class="card warn frag center" style="gap:.6rem"><span class="num w">1</span><p class="big" style="font-size:1.7rem">¿Cuáles son las tres piezas de un ciclo?</p><p class="sm">Empezar, preguntar, avanzar.</p></div>
-    <div class="card frag center" style="gap:.6rem;background:var(--primary-soft);border-color:transparent"><span class="num">2</span><p class="big" style="font-size:1.7rem">¿Cuándo uso contador y cuándo acumulador?</p><p class="sm">Cuántas veces o cuánto llevo.</p></div>
-    <div class="card sun frag center" style="gap:.6rem"><span class="num s">3</span><p class="big" style="font-size:1.7rem">¿for, while o do-while?</p><p class="sm">Sé cuántas, depende, al menos una.</p></div>
+    <div class="card warn frag center" style="gap:.6rem"><p class="big" style="font-size:2.2rem">for</p><p class="mid">Sabes cuántas vueltas dará.</p><p class="sm">Contar del 1 al 10.</p></div>
+    <div class="card frag center" style="gap:.6rem;background:var(--primary-soft);border-color:transparent"><p class="big" style="font-size:2.2rem">while</p><p class="mid">Depende de una condición y puede no entrar nunca.</p><p class="sm">Dígitos de un número.</p></div>
+    <div class="card sun frag center" style="gap:.6rem"><p class="big" style="font-size:2.2rem">do-while</p><p class="mid">Debe ejecutarse al menos una vez.</p><p class="sm">Menús y validar datos.</p></div>
   </div>
-  <p class="mid frag" style="flex:none"><b>Para la casa:</b> factorial de n y contar los dígitos de un número.</p>
+  <p class="mid frag" style="flex:none">En los tres: <b>inicio, condición y avance</b>. Si falta el avance, el ciclo no termina.</p>
 </section>
 
-<!-- 13 · Gracias -->
 <section class="slide" data-title="Gracias">
   <div class="body cover">
     <div class="center">
