@@ -329,3 +329,35 @@ h4.ln{font:600 14px var(--body); color:var(--muted); margin:14px 0 2px}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bg-glow{opacity:.4}}
 :root[data-theme="dark"] .bg-glow{opacity:.4}
+
+/* ---- Portada: semana en curso y contenido previo ---- */
+.start-card.now{grid-template-areas:"ic ic" "tag tag" "chip chip" "b b" "desc desc" "cnt cnt" "bar bar"; padding:24px 26px}
+.start-card.now .now-chip{grid-area:chip; justify-self:start; font:700 12px/1 var(--body); letter-spacing:.02em; padding:5px 10px; border-radius:999px; background:var(--warn); color:#2a0e02; margin:4px 0 2px}
+.start-card.now b{font-size:32px}
+.start-card.now .cnt{grid-area:cnt; font-size:14px; opacity:.9; margin-bottom:4px} .start-card.now .cnt b{font:700 14px var(--body)}
+.start-card.slim{grid-template-columns:auto 1fr; grid-template-areas:"ic b" "ic desc"; align-items:center; column-gap:14px; padding:14px 20px}
+.start-card.slim:first-child{background:var(--card); border-color:var(--line); color:var(--ink)}
+.start-card.slim>.i{margin:0; grid-row:1 / span 2}
+.start-card.slim b{font-size:17px} .start-card.slim .desc{margin:0; font-size:14px}
+.prev-sec{margin:44px 0 0}
+.prev-sec h2{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; color:var(--muted); margin:0 0 4px; font-family:var(--body)}
+.prev-sec h2 .chip{margin:0}
+.sec-sub{margin:0 0 18px; font-size:14.5px; color:var(--muted); max-width:62ch}
+.prev-grid{display:grid; gap:20px}
+.prev-group{display:grid; grid-template-columns:190px minmax(0,1fr); gap:12px 24px; align-items:start; padding-top:20px; border-top:1px solid var(--line); transition:opacity .24s var(--ease-out), transform .24s var(--ease-out); transition-delay:calc(var(--i,0) * 60ms)}
+.prev-group:first-child{border-top:0; padding-top:0}
+.prev-group h3{display:grid; gap:2px; margin:0; font:700 17px var(--display)}
+.prev-group h3 small{font:400 13.5px var(--body); color:var(--muted)}
+.prev-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px}
+.prev-card{position:relative; display:grid; gap:2px; padding:14px 18px 16px; background:var(--card); border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); font-weight:400; transition:transform .16s var(--ease-out), border-color .16s var(--ease-out)}
+.prev-card .p-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.prev-card .p-top b{font:700 17px var(--display)}
+.prev-card small{color:var(--muted); font-size:13.5px; line-height:1.4; margin-bottom:10px}
+.prev-card .p-s{display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font:600 13px var(--body); color:var(--ptext)}
+.prev-card .p-s .i{display:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+.prev-card.full .p-s .i{display:inline-block}
+.prev-card .bar{height:5px; min-width:0}
+.prev-card small .dt{display:block; white-space:nowrap; font-weight:600; color:var(--ptext); font-size:12.5px; margin-top:2px}
+@media (hover:hover) and (pointer:fine){.prev-card:hover{transform:translateY(-2px); border-color:var(--ptext)}}
+@media (max-width:760px){.prev-group{grid-template-columns:minmax(0,1fr)} .prev-group h3{grid-auto-flow:column; justify-content:start; align-items:baseline; gap:10px}}
+@starting-style{.prev-group{opacity:0; transform:translateY(10px)}}

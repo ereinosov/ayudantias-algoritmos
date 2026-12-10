@@ -34,8 +34,8 @@
      "f": "7 – 13 dic",
      "exam": true,
      "free": false,
-     "ready": false,
-     "total": 0
+     "ready": true,
+     "total": 3
     },
     {
      "n": 8,
@@ -252,6 +252,7 @@
     all.forEach(function (w) {
       var d = done(w.n); D += d; T += w.total;
       var el = document.querySelector('[data-nav="' + w.n + '"]'); if (el) el.textContent = d + '/' + w.total;
+      var cc = document.querySelectorAll('[data-count="' + w.n + '"]'); for (var q = 0; q < cc.length; q++) { cc[q].textContent = d + '/' + w.total; var pcard = cc[q].closest('.prev-card'); if (pcard) pcard.classList.toggle('full', w.total > 0 && d >= w.total); }
       var pc = document.querySelectorAll('[data-card="' + w.n + '"]');
       for (var k = 0; k < pc.length; k++) pc[k].style.setProperty('--p', w.total ? d / w.total : 0);
     });
@@ -268,13 +269,42 @@
   });
 
   /* ---- Portada ---- */
+  /* La semana en curso se calcula por fecha: la semana 1 empezó el 26 oct 2026. Si esa semana aún no está publicada, se destaca la última publicada. */
+  var CLASE = { 6: 1, 7: 1 };
+  var NOW = (function () {
+    var t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    return Math.floor(Math.round((d - new Date(2026, 9, 26)) / 864e5) / 7) + 1;
+  })();
+  var CURRENT = null;
+  READY.forEach(function (r) { if (r.w.n <= NOW) CURRENT = r; });
+  if (!CURRENT) CURRENT = READY[READY.length - 1];
   var start = document.getElementById('start');
-  if (start) {
-    var sh = '<a class="start-card" style="--i:0" href="fundamentos/">' + I('layers') + '<span class="tag">Unidad 1</span><b>Fundamentos</b><span class="desc">Lo esencial de las semanas 1 a 4</span><span class="bar" data-card="0"><i></i></span></a>';
-    READY.forEach(function (r, i) {
-      sh += '<a class="start-card" style="--i:' + (i + 1) + '" href="semana-' + pad(r.w.n) + '/">' + I('code') + '<span class="tag">' + esc(r.u.u) + ' · ' + esc(r.w.f) + '</span><b>Semana ' + r.w.n + '</b><span class="desc">' + esc(r.w.t) + '</span><span class="bar" data-card="' + r.w.n + '"><i></i></span></a>';
-    });
+  if (start && CURRENT) {
+    var cw = CURRENT.w, cn = pad(cw.n);
+    var sh = '<a class="start-card now" style="--i:0" href="semana-' + cn + '/">' + I('code') +
+      '<span class="tag">' + esc(CURRENT.u.u) + ' · ' + esc(cw.f) + '</span>' +
+      '<span class="now-chip">Esta semana</span>' +
+      '<b>Semana ' + cw.n + '</b><span class="desc">' + esc(cw.t) + '</span>' +
+      '<span class="cnt"><b data-count="' + cw.n + '">' + done(cw.n) + '/' + cw.total + '</b> resueltos</span>' +
+      '<span class="bar" data-card="' + cw.n + '"><i></i></span></a>';
+    if (CLASE[cw.n]) sh += '<a class="start-card slim" style="--i:1" href="semana-' + cn + '/clase/">' + I('book') + '<b>Presentación de clase</b><span class="desc">Diapositivas de la ayudantía de esta semana</span></a>';
     start.innerHTML = sh;
+  }
+  var prev = document.getElementById('repaso');
+  if (prev) {
+    function card(href, name, sub, n, total) {
+      return '<a class="prev-card" href="' + href + '"><span class="p-top"><b>' + name + '</b><span class="p-s"><span data-count="' + n + '">' + done(n) + '/' + total + '</span>' + I('check') + '</span></span><small>' + sub + '</small><span class="bar" data-card="' + n + '"><i></i></span></a>';
+    }
+    function group(i, u, t, cards) {
+      return '<div class="prev-group" style="--i:' + i + '"><h3>' + esc(u) + '<small>' + esc(t) + '</small></h3><div class="prev-cards">' + cards + '</div></div>';
+    }
+    var g = group(0, 'Unidad 1', 'Conceptos y elementos básicos', card('fundamentos/', 'Fundamentos', 'Lo esencial de las semanas 1 a 4<span class="dt">Cuatro temas</span>', 0, FUND.total));
+    UNIDADES.forEach(function (u, ui) {
+      var items = READY.filter(function (r) { return r.u === u && (!CURRENT || r.w.n !== CURRENT.w.n); });
+      if (!items.length) return;
+      g += group(ui + 1, u.u, u.t, items.map(function (r) { return card('semana-' + pad(r.w.n) + '/', 'Semana ' + r.w.n, esc(r.w.t) + '<span class="dt">' + esc(r.w.f) + '</span>', r.w.n, r.w.total); }).join(''));
+    });
+    prev.innerHTML = g;
   }
   var soonBox = document.getElementById('soon');
   if (soonBox) {

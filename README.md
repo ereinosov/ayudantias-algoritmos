@@ -39,7 +39,10 @@
 | **Fundamentos** | Lo esencial de las semanas 1 a 4 en cuatro temas cortos: pensar antes de programar, tipos de datos, evaluar expresiones y encontrar errores. |
 | **Semana 5** | Estructuras condicionales. |
 | **Semana 6** | Estructuras repetitivas, con la presentación de clase (`semana-06/clase/`). |
-| **Semanas 7 a 18** | Próximamente. Se publican a medida que avanza el curso. |
+| **Semana 7** | Estructuras combinadas: `for`, `do-while` y ciclos anidados, con la presentación de clase (`semana-07/clase/`). |
+| **Semanas 8 a 18** | Próximamente. Se publican a medida que avanza el curso. |
+
+La portada destaca siempre la semana en curso (se calcula por fecha) y agrupa lo anterior en «Para repasar».
 
 Cada semana sigue el mismo recorrido:
 
@@ -66,6 +69,10 @@ ayudantias-algoritmos/
 ├── semana-05/              Estructuras condicionales
 ├── semana-06/              Estructuras repetitivas
 │   └── clase/              Presentación de clase (diapositivas)
+├── semana-07/              Estructuras combinadas
+│   └── clase/              Presentación de clase (diapositivas)
+├── ejercicios/
+│   └── semana7/            Código en C# de los ejercicios (un archivo por problema)
 ├── assets/
 │   ├── style.css           Estilos y tema claro/oscuro
 │   ├── app.js              Navegación, preguntas, pistas y progreso

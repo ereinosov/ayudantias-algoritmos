@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 7 · Clase · Ayudantías de Algoritmos</title>
+<script>try{var t=localStorage.getItem('aa-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f2d56">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v5l3 2"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="../../"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Algoritmos y Lógica de Programación</a>
+  <a class="tbtn" href="../" style="text-decoration:none;color:inherit">Volver a la semana 7</a>
+  <div class="theme" role="group" aria-label="Tema de color"><button type="button" data-mode="light" title="Claro" aria-label="Tema claro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-mode="dark" title="Oscuro" aria-label="Tema oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></div>
+</header>
+
+<main class="deck">
+
+<section class="slide" data-title="Bienvenida">
+  <div class="body cover">
+    <div class="center">
+      <span class="chip" style="align-self:flex-start">Ayudantía de Algoritmos · Semana 7</span>
+      <h1 style="margin-top:1rem">for y<br><em>do-while</em></h1>
+      <p class="lead">Elegir el ciclo adecuado y combinarlo con condiciones y con otros ciclos.</p>
+      <div class="meta"><span class="chip comp">Eduardo Reinoso · Ayudante de cátedra</span></div>
+    </div>
+    <div class="card navy fig">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Flecha circular que representa un ciclo">
+        <circle cx="200" cy="200" r="120" fill="none" stroke="var(--warn)" stroke-width="24" stroke-linecap="round" stroke-dasharray="560 200" transform="rotate(-60 200 200)"/>
+        <polygon points="66.9,130.9 120.1,158.5 109.2,114.5" fill="var(--warn)"/>
+        <text x="200" y="222" text-anchor="middle" font-size="64" style="font-family:var(--mono);fill:var(--primary-ink)">for</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Índice">
+  <header class="sh"><span class="chip">Introducción</span><span class="sec">Semana 7</span></header>
+  <h2>Índice</h2>
+  <div class="body c3 rows"><button type="button" class="card idx-card" data-go="3"><span class="num w">1</span><span class="idx-t">Teoría: for y do-while</span><span class="idx-n">Diapositiva 3</span></button><button type="button" class="card idx-card" data-go="5"><span class="num ">2</span><span class="idx-t">Problema 1: notas del curso</span><span class="idx-n">Diapositiva 5</span></button><button type="button" class="card idx-card" data-go="7"><span class="num s">3</span><span class="idx-t">Problema 2: PIN del cajero</span><span class="idx-n">Diapositiva 7</span></button><button type="button" class="card idx-card" data-go="9"><span class="num w">4</span><span class="idx-t">Problema 3: número perfecto</span><span class="idx-n">Diapositiva 9</span></button><button type="button" class="card idx-card" data-go="11"><span class="num ">5</span><span class="idx-t">Problema 4: raíz digital</span><span class="idx-n">Diapositiva 11</span></button><button type="button" class="card idx-card" data-go="13"><span class="num s">6</span><span class="idx-t">Cierre</span><span class="idx-n">Diapositiva 13</span></button></div>
+</section>
+
+<section class="slide" data-title="for: tres piezas en una línea">
+  <header class="sh"><span class="chip">Teoría</span><span class="sec">Ciclo for</span></header>
+  <h2><em>for</em> junta las tres piezas en una sola línea</h2>
+  <div class="body c21">
+    <div class="col" style="justify-content:center">
+      <pre class="code xl"><code>for (int i = 1; i &lt;= 3; i++)
+{
+    Console.WriteLine(i);
+}</code></pre>
+      <p class="big frag" style="flex:none">Otros pasos: <code>i += 3</code> salta de tres en tres; <code>i--</code> cuenta hacia atrás. Con <code>&lt;</code> o <code>&lt;=</code> decides si el límite entra.</p>
+    </div>
+    <div class="col" style="justify-content:center">
+      <div class="card warn frag"><div class="row"><span class="num w">1</span><div><p class="big" style="font-size:1.7rem">Inicio</p><p class="sm">Se ejecuta una sola vez, antes de la primera vuelta.</p></div></div></div>
+      <div class="card frag" style="background:var(--primary-soft);border-color:transparent"><div class="row"><span class="num">2</span><div><p class="big" style="font-size:1.7rem">Condición</p><p class="sm">Se evalúa antes de cada vuelta.</p></div></div></div>
+      <div class="card sun frag"><div class="row"><span class="num s">3</span><div><p class="big" style="font-size:1.7rem">Avance</p><p class="sm">Se ejecuta al terminar cada vuelta.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="do-while: la condición va al final">
+  <header class="sh"><span class="chip">Teoría</span><span class="sec">Ciclo do-while</span></header>
+  <h2>Misma condición, <em>distinto resultado</em></h2>
+  <div class="body c2">
+    <div class="codebox"><span class="cap">while: pregunta primero</span><pre class="code md"><code>int n = 10;
+while (n &lt; 5)
+{
+    Console.WriteLine("Hola");
+    n++;
+}
+// No muestra nada</code></pre></div>
+    <div class="codebox"><span class="cap">do-while: pregunta al final</span><pre class="code md"><code>int n = 10;
+do
+{
+    Console.WriteLine("Hola");
+    n++;
+} while (n &lt; 5);
+// Muestra «Hola» una vez</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">El <b>do-while</b> garantiza al menos una vuelta: sirve cuando primero hay que hacer algo y después decidir si se repite. Si el ciclo puede tener <b>cero vueltas</b>, no es el indicado.</p>
+</section>
+
+<section class="slide" data-title="Problema 1: notas del curso">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 1</span><div class="timer" data-min="10"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="10:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem"><em>Notas</em> del curso</h2>
+      <p class="big">Lee <b>n</b>, la cantidad de notas, y luego las <b>n</b> notas (de 0 a 10). Muestra el promedio, cuántas aprueban (7 o más) y la nota más alta.</p>
+      <pre class="code" style="flex:none"><code>n = 4   notas: 8, 5, 10, 7
+Promedio: 7.5
+Aprobados: 3
+Mayor: 10</code></pre>
+    </div>
+    <div class="card navy center" style="gap:.9rem">
+      <p class="big">Antes de escribir</p>
+      <p class="mid frag">¿Con qué valor empieza cada variable?</p>
+      <p class="mid frag">¿Sabes cuántas veces se repite el proceso?</p>
+      <p class="mid frag">3 notas: 4, 5, 6 → <b>5 · 0 · 6</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución: notas del curso">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 1</span></header>
+  <h2>Se conoce la cantidad: <em>for</em></h2>
+  <div class="body c2">
+<div class="codebox"><span class="cap">A: for</span><pre class="code xxs"><code>int n = int.Parse(Console.ReadLine());
+double suma = 0, mayor = 0;
+int aprobados = 0;
+for (int i = 1; i &lt;= n; i++)
+{
+    double nota = double.Parse(Console.ReadLine());
+    suma += nota;
+    if (nota &gt;= 7) aprobados++;
+    if (nota &gt; mayor) mayor = nota;
+}
+// promedio = suma / n</code></pre></div><div class="codebox"><span class="cap">B: while, con el contador aparte</span><pre class="code xxs"><code>int i = 1;
+while (i &lt;= n)
+{
+    double nota = double.Parse(Console.ReadLine());
+    suma += nota;
+    if (nota &gt;= 7) aprobados++;
+    if (nota &gt; mayor) mayor = nota;
+    i++;
+}
+// el resto es igual que en A (declaraciones y promedio)</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">El <b>for</b> lleva el contador en la cabecera y no hay <code>i++</code> que olvidar. Con <b>do-while</b> también funciona, pero si <code>n</code> fuera 0 leería una nota que no existe.</p>
+</section>
+
+<section class="slide" data-title="Problema 2: PIN del cajero">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 2</span><div class="timer" data-min="10"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="10:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem">PIN del <em>cajero</em></h2>
+      <p class="big">El PIN correcto es <b>1234</b>. El usuario tiene hasta <b>3 intentos</b>. Si acierta, muestra «Acceso concedido»; si falla los tres, «Tarjeta bloqueada».</p>
+      <p class="big frag">Y el programa no debe pedir más intentos después de acertar.</p>
+    </div>
+    <div class="card navy center" style="gap:.7rem">
+      <p class="big">Casos de prueba</p>
+      <p class="mid" style="font-size:1.25rem">1234 → <b>concedido</b></p>
+      <p class="mid" style="font-size:1.25rem">1111, 1234 → <b>concedido</b></p>
+      <p class="mid" style="font-size:1.25rem">1111, 2222, 1234 → <b>concedido</b></p>
+      <p class="mid" style="font-size:1.25rem">1111, 2222, 3333 → <b>bloqueada</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución: PIN del cajero">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 2</span></header>
+  <h2>Dos condiciones unidas con <em>&amp;&amp;</em></h2>
+  <div class="body c2">
+<div class="codebox"><span class="cap">A: do-while, se pide al menos una vez</span><pre class="code xxs"><code>int pin;
+int intentos = 0;
+do
+{
+    pin = int.Parse(Console.ReadLine());
+    intentos++;
+} while (pin != 1234 &amp;&amp; intentos &lt; 3);
+// al salir: si pin == 1234 → "Acceso concedido"
+//           si no → "Tarjeta bloqueada"</code></pre></div><div class="codebox"><span class="cap">B: for, el contador en la cabecera</span><pre class="code xxs"><code>int pin = 0;   // valor inicial artificial
+for (int i = 1; i &lt;= 3 &amp;&amp; pin != 1234; i++)
+{
+    pin = int.Parse(Console.ReadLine());
+}
+// el final es igual que en A</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">Al salir se pregunta por <code>pin == 1234</code>, no por <code>intentos == 3</code>: se puede acertar en el tercer intento. El for cuenta solo, pero <code>pin</code> necesita un valor inicial para entrar.</p>
+</section>
+
+<section class="slide" data-title="Problema 3: número perfecto">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 3</span><div class="timer" data-min="12"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="12:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem">Número <em>perfecto</em></h2>
+      <p class="big">Un número es perfecto si es igual a la suma de sus <b>divisores propios</b> (los menores que él). Lee un entero positivo <b>n</b> y di si es perfecto.</p>
+      <pre class="code" style="flex:none"><code>6  = 1 + 2 + 3       → perfecto
+12 ≠ 1 + 2 + 3 + 4 + 6 → no
+1  → no</code></pre>
+    </div>
+    <div class="card navy center" style="gap:.9rem">
+      <p class="big">Para pensar</p>
+      <p class="mid frag">¿Hasta qué número hace falta probar divisores?</p>
+      <p class="mid frag">¿Qué pasa con <b>n = 1</b>?</p>
+      <p class="mid frag">28 → <b>perfecto</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución: número perfecto">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 3</span></header>
+  <h2>Los divisores están entre <em>1 y n/2</em></h2>
+  <div class="body c2">
+<div class="codebox"><span class="cap">A: for hasta n / 2</span><pre class="code xxs"><code>int n = int.Parse(Console.ReadLine());
+int suma = 0;
+for (int d = 1; d &lt;= n / 2; d++)
+{
+    if (n % d == 0)
+        suma += d;
+}
+if (suma == n)
+    Console.WriteLine("Es perfecto");
+else
+    Console.WriteLine("No es perfecto");</code></pre></div><div class="codebox"><span class="cap">B: do-while, con un caso que falla</span><pre class="code xxs"><code>int d = 1;
+int suma = 0;
+do
+{
+    if (n % d == 0)
+        suma += d;
+    d++;
+} while (d &lt;= n / 2);
+// con n = 1: entra una vez, suma 1
+// y declara perfecto al 1</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">Pasando de <code>n / 2</code> no hay divisores. Con <b>n = 1</b> el for no entra y la suma queda en 0; el do-while entra una vez y da un resultado incorrecto. Con while y for el caso de cero vueltas queda cubierto.</p>
+</section>
+
+<section class="slide" data-title="Problema 4: raíz digital">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Tu turno</span><span class="sec">Problema 4</span><div class="timer" data-min="15"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="15:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.4rem">Raíz <em>digital</em></h2>
+      <p class="big">Suma los dígitos de <b>n</b>. Si el resultado tiene más de un dígito, repite la operación con ese resultado, hasta quedar con un solo dígito.</p>
+      <pre class="code" style="flex:none"><code>9875 → 9+8+7+5 = 29
+29   → 2+9 = 11
+11   → 1+1 = 2        Resultado: 2</code></pre>
+    </div>
+    <div class="card navy center" style="gap:.8rem">
+      <p class="big">Dos partes</p>
+      <p class="mid frag">1. ¿Cómo sumas los dígitos de un número?</p>
+      <p class="mid frag">2. ¿Qué ciclo repite esa tarea y cuándo se detiene?</p>
+      <p class="mid frag">38 → <b>2</b> · 999 → <b>9</b> · 5 → <b>5</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución: raíz digital">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Solución</span><span class="sec">Problema 4</span></header>
+  <h2>Un ciclo <em>dentro de otro</em></h2>
+  <div class="body c2">
+<div class="codebox"><span class="cap">A: while por fuera, while por dentro (n ya leído)</span><pre class="code xxs"><code>while (n &gt;= 10)
+{
+    int suma = 0;
+    while (n &gt; 0)
+    {
+        suma += n % 10;
+        n /= 10;
+    }
+    n = suma;
+}
+Console.WriteLine(n);</code></pre></div><div class="codebox"><span class="cap">B: do-while por fuera, while por dentro (n ya leído)</span><pre class="code xxs"><code>do
+{
+    int suma = 0;
+    while (n &gt; 0)
+    {
+        suma += n % 10;
+        n /= 10;
+    }
+    n = suma;
+} while (n &gt;= 10);
+Console.WriteLine(n);</code></pre></div>
+  </div>
+  <p class="big frag" style="flex:none">El de afuera repite el proceso y el de adentro suma los dígitos. Ambos funcionan: con un dígito, el do-while suma una vez y obtiene el mismo número. ¿Cuál lo expresa mejor?</p>
+</section>
+
+<section class="slide" data-title="Cuándo usar cada ciclo">
+  <header class="sh"><span class="chip">Cierre</span><span class="sec">Resumen</span></header>
+  <h2>Cuándo usar <em>cada ciclo</em></h2>
+  <div class="body c3">
+    <div class="card warn frag center" style="gap:.6rem"><p class="big" style="font-size:2.2rem">for</p><p class="mid">Sabes cuántas vueltas dará.</p><p class="sm">Leer n notas, recorrer divisores.</p></div>
+    <div class="card frag center" style="gap:.6rem;background:var(--primary-soft);border-color:transparent"><p class="big" style="font-size:2.2rem">while</p><p class="mid">Puede haber cero vueltas.</p><p class="sm">Dígitos de un número, raíz digital.</p></div>
+    <div class="card sun frag center" style="gap:.6rem"><p class="big" style="font-size:2.2rem">do-while</p><p class="mid">Debe ejecutarse al menos una vez.</p><p class="sm">Reintentos, menús, validar datos.</p></div>
+  </div>
+  <p class="mid frag" style="flex:none">Cualquier ciclo puede escribirse con otro. Elige el que deje la condición más natural y pruébalo siempre con el caso límite: ¿qué pasa con <b>0 vueltas</b>?</p>
+</section>
+
+<section class="slide" data-title="Gracias">
+  <div class="body cover">
+    <div class="center">
+      <span class="chip" style="align-self:flex-start">Semana 7 · for y do-while</span>
+      <h1 style="margin-top:1rem;font-size:5rem">¡Muchas<br><em>gracias!</em></h1>
+      <p class="lead">Estas diapositivas quedan en la página de la semana 7.</p>
+      <div class="meta"><span class="chip comp">Eduardo Reinoso · Ayudante de cátedra</span></div>
+    </div>
+    <div class="card navy fig">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Marca de verificación">
+        <circle cx="200" cy="200" r="130" fill="none" stroke="var(--warn)" stroke-width="24"/>
+        <path d="M130 205l50 50 92-110" fill="none" stroke="var(--primary-ink)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="idx" id="idx" hidden></div>
+<div class="jump" id="jump" hidden></div>
+<footer class="bottom">
+  <div class="bar"><i></i></div>
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> avanzar · <kbd>T</kbd> cronómetro · <kbd>I</kbd> índice · <kbd>F</kbd> pantalla completa · escribe un número y <kbd>Enter</kbd> para ir a esa diapositiva</span>
+  <span class="count"><input class="goto" id="goto" inputmode="numeric" autocomplete="off" aria-label="Ir a la diapositiva número" value="1"> / <span id="ctotal">14</span></span>
+  <button class="nbtn" id="prev" type="button" aria-label="Anterior"><svg><use href="#i-arrow-l"/></svg></button>
+  <button class="nbtn go" id="next" type="button" aria-label="Siguiente"><svg><use href="#i-arrow-r"/></svg></button>
+</footer>
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
