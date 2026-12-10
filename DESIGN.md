@@ -144,3 +144,7 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 - Fondo lateral: símbolos de código en tres capas (azul, naranja, celeste) y un resplandor suave, solo fuera de la columna central.
 - "Lo resolví" vive dentro del problema (en Fundamentos, en la pestaña Problema). Cada problema tiene una caja "Tu código" que se guarda en el navegador.
 - Los ejemplos usan nombres ficticios, nunca el del ayudante.
+
+## Efectos de temporada
+
+`assets/navidad.js` y `navidad.css` añaden luces bajo la barra superior y nieve ligera (canvas). Se activan solos del 1 de dic al 6 de ene (`?navidad=1` para probar fuera de fecha), respetan `prefers-reduced-motion`, se apagan con el botón de copo (o la tecla N en la presentación) y se cargan desde `app.js` y `slides.js`. Para quitarlos: borrar los dos archivos y la última línea de cada script.

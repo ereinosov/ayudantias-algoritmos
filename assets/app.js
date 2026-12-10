@@ -410,3 +410,6 @@
   }
   refresh();
 })();
+
+/* navidad: efectos de temporada (ver navidad.js) */
+(function(){var s=document.currentScript||document.querySelector('script[src$="app.js"]');if(!s)return;var b=s.src.replace(/app\.js.*$/,'');var l=document.createElement('link');l.rel='stylesheet';l.href=b+'navidad.css';document.head.appendChild(l);var j=document.createElement('script');j.src=b+'navidad.js';document.body.appendChild(j);})();

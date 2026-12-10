@@ -160,3 +160,6 @@
   var start = parseInt((location.hash || '').slice(1), 10);
   show(isNaN(start) ? 0 : start - 1, false);
 })();
+
+/* navidad: efectos de temporada (ver navidad.js) */
+(function(){var s=document.currentScript||document.querySelector('script[src$="slides.js"]');if(!s)return;var b=s.src.replace(/slides\.js.*$/,'');var l=document.createElement('link');l.rel='stylesheet';l.href=b+'navidad.css';document.head.appendChild(l);var j=document.createElement('script');j.src=b+'navidad.js';document.body.appendChild(j);})();
