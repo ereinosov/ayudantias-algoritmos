@@ -148,3 +148,10 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 ## Efectos de temporada
 
 `assets/navidad.js` y `navidad.css` añaden luces bajo la barra superior y nieve ligera (canvas). Se activan solos del 1 de dic al 6 de ene (`?navidad=1` para probar fuera de fecha), respetan `prefers-reduced-motion`, se apagan con el botón de copo (o la tecla N en la presentación) y se cargan desde `app.js` y `slides.js`. Para quitarlos: borrar los dos archivos y la última línea de cada script.
+
+## Pizarra en las presentaciones
+
+Para sesiones presenciales donde se explica a mano sobre la proyección:
+
+- **Tecla P:** tapa la diapositiva con un fondo claro liso (`.pizarra`, creado por `slides.js`). P, Esc o un clic vuelven a la diapositiva.
+- **Diapositiva de ejemplo en la pizarra:** el enunciado va en una franja arriba (`.stm`) y debajo queda un recuadro claro (`.board`) con tres columnas guía (`.board.g3`) para resolverlo a mano antes de mostrar la solución. El recuadro es siempre claro, también en tema oscuro, para que se pueda escribir encima.

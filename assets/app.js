@@ -39,12 +39,12 @@
     },
     {
      "n": 8,
-     "t": "Refuerzo libre",
+     "t": "Repaso: for y do-while",
      "f": "14 – 20 dic",
      "exam": false,
      "free": true,
-     "ready": false,
-     "total": 0
+     "ready": true,
+     "total": 3
     },
     {
      "n": 9,
@@ -270,7 +270,7 @@
 
   /* ---- Portada ---- */
   /* La semana en curso se calcula por fecha: la semana 1 empezó el 26 oct 2026. Si esa semana aún no está publicada, se destaca la última publicada. */
-  var CLASE = { 6: 1, 7: 1 };
+  var CLASE = { 6: 1, 7: 1, 8: 1 };
   var NOW = (function () {
     var t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate());
     return Math.floor(Math.round((d - new Date(2026, 9, 26)) / 864e5) / 7) + 1;

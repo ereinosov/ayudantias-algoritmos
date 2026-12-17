@@ -208,3 +208,68 @@ table.trace.compact td{padding:.28rem .8rem}
 .idx-t{font:700 1.5rem/1.15 var(--display)}
 .idx-n{font:600 .95rem var(--body);color:var(--muted)}
 @media (hover:hover) and (pointer:fine){.idx-card:hover{border-color:var(--ptext)}}
+
+/* ---- Pizarra (semana 8): enunciado arriba y espacio libre para escribir a mano ---- */
+.stm{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.6rem;flex:none}
+.stm .mid{font-size:1.45rem}
+.board{flex:1;min-height:0;border-radius:1.2rem;background:#fbf8f1;border:2px dashed #cbbca3;display:grid}
+.board.g3{grid-template-columns:repeat(3,1fr)}
+.board.g3>span{padding:.9rem 1.2rem;font:700 1.05rem var(--body);color:#8a8372;border-right:2px dashed #e2d8c6}
+.board.g3>span:last-child{border-right:0}
+.pizarra{position:fixed;inset:0;z-index:50;background:#fbf8f1;display:flex;align-items:flex-end;justify-content:flex-end;padding:1rem 1.4rem}
+.pizarra span{font:600 .8rem var(--body);color:#a39c8b}
+.qlist.pick li{font-size:1.7rem}
+.qlist.pick .ans{margin-left:auto;font:700 1.35rem var(--mono);background:var(--primary);color:var(--primary-ink);padding:.2rem .9rem;border-radius:999px;white-space:nowrap}
+
+/* ---- Botón "Ver soluciones" y panel con una pestaña por ciclo ---- */
+.sol-btn{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:999px;padding:.35rem 1rem;background:var(--primary);color:var(--primary-ink);font:700 .85rem var(--body)}
+.sol-btn svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.solov{position:fixed;inset:3rem 0 2.6rem;z-index:25;background:var(--paper);padding:.4rem 3rem .8rem;display:flex;flex-direction:column;gap:.8rem}
+.solov .sh h2{font-size:2rem;margin-right:auto}
+.soltabs{display:inline-flex;gap:.3rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.2rem}
+.soltabs button{border:0;border-radius:999px;background:transparent;padding:.35rem 1.1rem;font:700 1rem var(--mono);color:var(--muted)}
+.soltabs button[aria-selected="true"]{background:var(--primary);color:var(--primary-ink)}
+.sol-close{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem 1rem;font:600 .85rem var(--body)}
+.solov .solcode{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.2rem}
+.solov .solcode[hidden]{display:none!important}
+.solov pre.code{font-size:1.05rem;line-height:1.5}
+.solov .note pre.code{font-size:.9rem}
+.solov .note{display:flex;flex-direction:column;justify-content:center;gap:1rem}
+
+/* ---- Celular: una columna, desplazamiento vertical y código con scroll horizontal ---- */
+@media (max-width:760px), (max-height:500px){
+  html{font-size:15px}
+  .top{padding:0 .8rem;gap:.5rem}
+  .brand{font-size:.8rem}
+  .tbtn{display:none}
+  .bottom{padding:0 .8rem}
+  .hint{visibility:hidden}
+  .slide{padding:.6rem .9rem 1.2rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .slide.on{animation:none}
+  .sh{flex-wrap:wrap;gap:.5rem}
+  .timer{margin-left:0}
+  .sol-btn{margin-left:0}
+  h2,.slide h2[style]{font-size:1.6rem!important}
+  .cover h1,.cover h1[style]{font-size:2.6rem!important}
+  .body,.c2,.c21,.c12,.c3,.cover,.stm,.solov .solcode{display:flex!important;flex-direction:column;flex:none!important;gap:.8rem}
+  .cover .fig{display:none}
+  .cover{min-height:100%;justify-content:center}
+  .stm{align-items:flex-start}
+  .big,.card .big,.slide>p.big{font-size:1.15rem!important}
+  .mid,.card .mid,.mid[style],.card p.mid[style]{font-size:1rem!important}
+  .card{padding:.8rem 1rem}
+  pre.code,pre.code.xl,pre.code.lg,pre.code.md,pre.code.sm,pre.code.xs,pre.code.xxs,.solov pre.code,.solov .note pre.code{font-size:.78rem!important;line-height:1.5;overflow-x:auto;padding:.8rem 1rem;display:block}
+  .codebox pre{flex:none}
+  .queue{flex-wrap:wrap}
+  .qb{font-size:1rem;padding:.35rem .55rem}
+  table.trace{font-size:.95rem}
+  .board{min-height:55vh;flex:none}
+  .board.g3{grid-template-columns:1fr}
+  .board.g3>span{border-right:0;border-bottom:2px dashed #e2d8c6;min-height:16vh}
+  .solov{padding:.6rem .9rem 1.2rem;overflow-y:auto;gap:.7rem}
+  .solov .sh h2{font-size:1.4rem!important;width:100%}
+  .soltabs{flex-wrap:wrap}
+  .soltabs button{font-size:.85rem;padding:.3rem .8rem}
+  .solov .note{gap:.6rem}
+  .idx{columns:1;padding:1rem}
+}

@@ -1,0 +1,13 @@
+# Archivos de trabajo locales (no se publican)
+Claude outputs/
+
+# Sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/
+
+# Compilación de C# si se prueban los ejercicios aquí
+bin/
+obj/

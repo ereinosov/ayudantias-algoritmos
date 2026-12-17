@@ -17,7 +17,7 @@
   });
 
   /* ---- Colores del código ---- */
-  var RX = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(\d+(?:\.\d+)?)\b|\b(int|double|long|string|bool|while|do|for|if|else|true|false|var)\b|\b(Console|Parse|ReadLine|WriteLine|Write)\b/g;
+  var RX = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(\d+(?:\.\d+)?)\b|\b(int|double|long|string|bool|while|do|for|if|else|true|false|var|new)\b|\b(Console|Parse|ReadLine|WriteLine|Write|Random|Next|DateTime|Now|Millisecond)\b/g;
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   [].forEach.call(document.querySelectorAll('pre.code code'), function (el) {
     el.innerHTML = esc(el.textContent).replace(RX, function (m, c, s, n, k) {
@@ -34,7 +34,7 @@
     var s = slides[i], f = frags(s);
     s.classList.add('on'); fr = all ? f.length : 0;
     [].forEach.call(f, function (el, k) { el.classList.toggle('vis', k < fr); });
-    stopTimer(true); ui();
+    stopTimer(true); closeSol(); ui();
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
   function next() { var f = frags(slides[cur]); if (fr < f.length) { f[fr].classList.add('vis'); fr++; } else if (cur < slides.length - 1) show(cur + 1, false); ui(); }
@@ -123,6 +123,28 @@
   }
   function fullscreen() { var d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen(); }
 
+  /* ---- Pizarra en blanco (tecla P): tapa la diapositiva para escribir a mano sobre la proyección ---- */
+  var piz = null;
+  function togglePizarra(on) {
+    if (!piz) { piz = document.createElement('div'); piz.className = 'pizarra'; piz.hidden = true; piz.innerHTML = '<span>Pizarra · P o Esc para volver</span>'; piz.addEventListener('click', function () { togglePizarra(false); }); document.body.appendChild(piz); }
+    piz.hidden = on === undefined ? !piz.hidden : !on;
+  }
+
+  /* ---- Soluciones: botón .sol-btn[data-sol] abre el panel .solov con una pestaña por versión ---- */
+  function closeSol() { [].forEach.call(document.querySelectorAll('.solov'), function (o) { o.hidden = true; }); }
+  function openSol(id) { closeSol(); var o = document.getElementById(id); if (o) o.hidden = false; }
+  [].forEach.call(document.querySelectorAll('.sol-btn'), function (b) { b.addEventListener('click', function () { openSol(b.dataset.sol); }); });
+  [].forEach.call(document.querySelectorAll('.solov'), function (o) {
+    var tabs = o.querySelectorAll('.soltabs button'), panes = o.querySelectorAll('.solcode');
+    [].forEach.call(tabs, function (t, i) {
+      t.addEventListener('click', function () {
+        [].forEach.call(tabs, function (x, k) { x.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        [].forEach.call(panes, function (p, k) { p.hidden = k !== i; });
+      });
+    });
+    o.querySelector('.sol-close').addEventListener('click', closeSol);
+  });
+
   /* ---- Tema ---- */
   var tbs = document.querySelectorAll('.theme button');
   function mode() { var t = document.documentElement.dataset.theme; return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
@@ -149,12 +171,15 @@
     else if (k === 'Home') show(0, false);
     else if (k === 'End') show(slides.length - 1, true);
     else if (k === 't' || k === 'T') toggleTimer();
+    else if (k === 'p' || k === 'P') togglePizarra();
     else if (k === 'i' || k === 'I') toggleIdx();
     else if (k === 'f' || k === 'F') fullscreen();
+    else if (k === 'Escape' && document.querySelector('.solov:not([hidden])')) closeSol();
+    else if (k === 'Escape' && piz && !piz.hidden) togglePizarra(false);
     else if (k === 'Escape' && !idx.hidden) toggleIdx(false);
   });
   var x0 = null;
-  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchstart', function (e) { x0 = (e.target.closest && e.target.closest('pre,.solov,.pizarra,table')) ? null : e.touches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) { d < 0 ? next() : prev(); } x0 = null; });
 
   var start = parseInt((location.hash || '').slice(1), 10);

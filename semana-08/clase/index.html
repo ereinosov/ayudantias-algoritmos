@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 8 · Clase · Ayudantías de Algoritmos</title>
+<script>try{var t=localStorage.getItem('aa-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f2d56">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v5l3 2"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20l4-4 4 4M7 9h6M7 12h9"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="brand" href="../../"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Algoritmos y Lógica de Programación</a>
+  <a class="tbtn" href="../" style="text-decoration:none;color:inherit">Volver a la semana 8</a>
+  <div class="theme" role="group" aria-label="Tema de color"><button type="button" data-mode="light" title="Claro" aria-label="Tema claro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-mode="dark" title="Oscuro" aria-label="Tema oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></div>
+</header>
+
+<main class="deck">
+
+<section class="slide" data-title="Portada">
+  <div class="body cover">
+    <div class="center">
+      <span class="chip" style="align-self:flex-start">Ayudantía de Algoritmos · Semana 8</span>
+      <h1 style="margin-top:1rem;font-size:4.2rem">Clase de<br><em>refuerzo</em></h1>
+    </div>
+    <div class="card navy fig">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Flecha circular que representa un ciclo">
+        <circle cx="200" cy="200" r="120" fill="none" stroke="var(--warn)" stroke-width="24" stroke-linecap="round" stroke-dasharray="560 200" transform="rotate(-60 200 200)"/>
+        <polygon points="66.9,130.9 120.1,158.5 109.2,114.5" fill="var(--warn)"/>
+        <text x="200" y="222" text-anchor="middle" font-size="64" style="font-family:var(--mono);fill:var(--primary-ink)">{ }</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Random">
+  <header class="sh"><span class="chip">Random</span><span class="sec">Números al azar</span></header>
+  <h2>Números al azar con <em>Random</em></h2>
+  <div class="body c2">
+    <div class="col" style="justify-content:center">
+      <pre class="code lg" style="flex:none"><code>Random r = new Random();
+int dado = r.Next(1, 7);   // 1 a 6</code></pre>
+      <div class="queue" style="flex:none"><span class="qb">1</span><span class="qb">2</span><span class="qb">3</span><span class="qb">4</span><span class="qb">5</span><span class="qb">6</span><span class="qb stop">7</span></div>
+      <p class="mid" style="flex:none">El mínimo entra; el máximo no.</p>
+    </div>
+    <div class="col" style="justify-content:center">
+      <span class="cap">Semilla fija: misma secuencia en cada ejecución</span>
+      <pre class="code md" style="flex:none"><code>Random r = new Random(42);</code></pre>
+      <span class="cap frag" style="margin-top:.6rem">Semilla según la hora: cambia en cada ejecución</span>
+      <pre class="code md frag" style="flex:none"><code>Random r = new Random(DateTime.Now.Millisecond);</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ejemplo: ventas de la semana">
+  <header class="sh"><span class="chip comp"><svg><use href="#i-board"/></svg>Ejemplo en la pizarra</span><span class="sec">for · while · do-while</span></header>
+  <div class="stm"><h2 style="font-size:2.3rem">Ventas de <em>la semana</em></h2><p class="mid">Simula 7 días de ventas (entre $20 y $100). Muestra cada día, el total, el promedio y el mejor día.</p></div>
+  <div class="board g3"><span>¿Qué se repite?</span><span>¿Cuántas veces?</span><span>¿Qué se acumula?</span></div>
+</section>
+
+<section class="slide" data-title="Problema 1: plan de ahorro">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Problema 1</span><span class="sec"><b>Fila 1:</b> for · <b>Fila 2:</b> while · <b>Fila 3:</b> do-while</span><div class="timer" data-min="10"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="10:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.2rem">Plan de <em>ahorro</em></h2>
+      <p class="big">Mes 1: $10. Cada mes se deposita $5 más que el anterior. Lee <b>n</b> y muestra mes, depósito y acumulado.</p>
+      <pre class="code sm" style="flex:none"><code>n = 4
+Mes   Depósito   Acumulado
+ 1       10          10
+ 2       15          25
+ 3       20          45
+ 4       25          70</code></pre>
+    </div>
+    <div class="card navy center" style="gap:.9rem">
+      <p class="big">Casos</p>
+      <p class="mid">n = 1 → <b>10</b></p>
+      <p class="mid">n = 6 → <b>135</b></p>
+      <p class="mid frag">Extra: ¿en qué mes supera $200?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Verificación: plan de ahorro">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Verificación</span><span class="sec">Problema 1 · Plan de ahorro</span><button type="button" class="sol-btn" data-sol="sol-ahorro"><svg><use href="#i-check"/></svg>Ver soluciones</button></header>
+  <h2>Prueben con <em>estos casos</em></h2>
+  <div class="body c2">
+    <div class="col" style="justify-content:center"><table class="trace">
+      <tr><th>n</th><th>Último acumulado</th></tr><tr><td>1</td><td>10</td></tr><tr><td>4</td><td>70</td></tr><tr><td>6</td><td>135</td></tr><tr><td>0</td><td>nada</td></tr>
+    </table></div>
+    <div class="col" style="justify-content:center"><div class="card  frag"><p class="mid" style="font-size:1.25rem"><b>for:</b> el mes va en la cabecera.</p></div><div class="card sun frag"><p class="mid" style="font-size:1.25rem"><b>while:</b> <code>mes++</code> al final del bloque.</p></div><div class="card warn frag"><p class="mid" style="font-size:1.25rem"><b>do-while:</b> con n = 0 muestra el mes 1 igual.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problema 2: caja de la tienda">
+  <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Problema 2</span><span class="sec"><b>Fila 1:</b> while · <b>Fila 2:</b> do-while · <b>Fila 3:</b> for</span><div class="timer" data-min="12"><button type="button" class="t-btn t-play" aria-label="Iniciar o pausar (tecla T)"><svg><use href="#i-play"/></svg></button><input class="t-time" value="12:00" inputmode="numeric" aria-label="Tiempo, se puede editar" autocomplete="off"><button type="button" class="t-btn t-m" aria-label="Menos un minuto">−</button><button type="button" class="t-btn t-p" aria-label="Más un minuto">+</button></div></header>
+  <div class="body c21">
+    <div class="col">
+      <h2 style="font-size:3.2rem">Caja de <em>la tienda</em></h2>
+      <p class="big">Lee precios hasta un 0. Muestra cuántos productos, el total y el más caro. Si el total llega a $50: 10% de descuento.</p>
+      <pre class="code" style="flex:none"><code>12.50, 30, 10, 0
+Productos: 3    Más caro: 30
+Total: 52.5     Descuento: 5.25
+A pagar: 47.25</code></pre>
+    </div>
+    <div class="card navy center" style="gap:.8rem">
+      <p class="big">Casos</p>
+      <p class="mid">20, 15, 0 → <b>35</b></p>
+      <p class="mid">50, 0 → <b>45</b></p>
+      <p class="mid">0 → <b>0 productos</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Verificación: caja de la tienda">
+  <header class="sh"><span class="chip sol"><svg><use href="#i-check"/></svg>Verificación</span><span class="sec">Problema 2 · Caja de la tienda</span><button type="button" class="sol-btn" data-sol="sol-caja"><svg><use href="#i-check"/></svg>Ver soluciones</button></header>
+  <h2>Prueben con <em>estos casos</em></h2>
+  <div class="body c2">
+    <div class="col" style="justify-content:center"><table class="trace">
+      <tr><th>Precios</th><th>A pagar</th></tr><tr><td>12.50, 30, 10, 0</td><td>47.25</td></tr><tr><td>20, 15, 0</td><td>35</td></tr><tr><td>50, 0</td><td>45</td></tr><tr><td>0</td><td>0 (0 productos)</td></tr>
+    </table></div>
+    <div class="col" style="justify-content:center"><div class="card  frag"><p class="mid" style="font-size:1.25rem"><b>while:</b> leer antes del ciclo y al final de cada vuelta.</p></div><div class="card sun frag"><p class="mid" style="font-size:1.25rem"><b>do-while:</b> un <code>if</code> para no sumar el 0.</p></div><div class="card warn frag"><p class="mid" style="font-size:1.25rem"><b>for:</b> el avance lee el siguiente precio.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gracias">
+  <div class="body cover">
+    <div class="center">
+      <span class="chip" style="align-self:flex-start">Ayudantía de Algoritmos · Semana 8</span>
+      <h1 style="margin-top:1rem;font-size:4.2rem"><em>Gracias</em></h1>
+      <p class="lead">Las diapositivas y los ejercicios están en la página de la semana 8.</p>
+    </div>
+    <div class="card navy fig">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Marca de verificación">
+        <circle cx="200" cy="200" r="130" fill="none" stroke="var(--warn)" stroke-width="24"/>
+        <path d="M130 205l50 50 92-110" fill="none" stroke="var(--primary-ink)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="solov" id="sol-ahorro" hidden><header class="sh"><h2>Plan de ahorro</h2><div class="soltabs" role="tablist"><button type="button" aria-selected="true">for</button><button type="button" aria-selected="false">while</button><button type="button" aria-selected="false">do-while</button><button type="button" aria-selected="false">extra</button></div><button type="button" class="sol-close">Cerrar · Esc</button></header><div class="solcode"><pre class="code"><code>int n = int.Parse(Console.ReadLine());
+int deposito = 10, acumulado = 0;
+for (int mes = 1; mes &lt;= n; mes++)
+{
+    acumulado += deposito;
+    Console.WriteLine(mes + " " + deposito
+        + " " + acumulado);
+    deposito += 5;
+}</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">El mes va en la cabecera: inicio, condición y avance en una línea.</p></div><div class="card sun"><p class="mid" style="font-size:1.2rem"><code>deposito += 5</code> va después de acumular; antes, el mes 1 daría 15.</p></div></div></div><div class="solcode" hidden><pre class="code"><code>int n = int.Parse(Console.ReadLine());
+int mes = 1, deposito = 10, acumulado = 0;
+while (mes &lt;= n)
+{
+    acumulado += deposito;
+    Console.WriteLine(mes + " " + deposito
+        + " " + acumulado);
+    deposito += 5;
+    mes++;
+}</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">El contador se declara antes y <code>mes++</code> va al final del bloque.</p></div><div class="card warn"><p class="mid" style="font-size:1.2rem">Sin <code>mes++</code> el ciclo no termina.</p></div></div></div><div class="solcode" hidden><pre class="code"><code>int n = int.Parse(Console.ReadLine());
+int mes = 1, deposito = 10, acumulado = 0;
+do
+{
+    acumulado += deposito;
+    Console.WriteLine(mes + " " + deposito
+        + " " + acumulado);
+    deposito += 5;
+    mes++;
+} while (mes &lt;= n);</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">Igual que while, pero la condición va al final.</p></div><div class="card warn"><p class="mid" style="font-size:1.2rem">Con n = 0 muestra el mes 1: el bloque se ejecuta al menos una vez.</p></div></div></div><div class="solcode" hidden><pre class="code"><code>int mes = 0, deposito = 10, acumulado = 0;
+while (acumulado &lt;= 200)
+{
+    mes++;
+    acumulado += deposito;
+    deposito += 5;
+}
+Console.WriteLine("Mes " + mes + ": " + acumulado);</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">No se sabe cuántos meses serán: la condición depende del acumulado.</p></div><div class="card sun"><p class="mid" style="font-size:1.2rem">Resultado: mes 8, acumulado $220.</p></div></div></div></div>
+<div class="solov" id="sol-caja" hidden><header class="sh"><h2>Caja de la tienda</h2><div class="soltabs" role="tablist"><button type="button" aria-selected="true">while</button><button type="button" aria-selected="false">do-while</button><button type="button" aria-selected="false">for</button></div><button type="button" class="sol-close">Cerrar · Esc</button></header><div class="solcode"><pre class="code"><code>double total = 0, mayor = 0;
+int productos = 0;
+double precio = double.Parse(Console.ReadLine());
+while (precio != 0)
+{
+    total += precio;
+    productos++;
+    if (precio &gt; mayor) mayor = precio;
+    precio = double.Parse(Console.ReadLine());
+}</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">Se lee antes del ciclo y otra vez al final de cada vuelta.</p></div><div class="card sun"><p class="mid" style="font-size:1.2rem">Si el primer precio es 0, no entra.</p></div><div class="card"><span class="tag">Al final, igual en las tres</span><pre class="code sm" style="flex:none"><code>double descuento = 0;
+if (total &gt;= 50)
+    descuento = total * 0.10;
+// mostrar productos, total,
+// mayor y total - descuento</code></pre></div></div></div><div class="solcode" hidden><pre class="code"><code>double precio, total = 0, mayor = 0;
+int productos = 0;
+do
+{
+    precio = double.Parse(Console.ReadLine());
+    if (precio != 0)
+    {
+        total += precio;
+        productos++;
+        if (precio &gt; mayor) mayor = precio;
+    }
+} while (precio != 0);</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">Se lee dentro del ciclo: un <code>if</code> evita sumar el 0. <code>precio</code> va declarado antes del <code>do</code>.</p></div><div class="card"><span class="tag">Al final, igual en las tres</span><pre class="code sm" style="flex:none"><code>double descuento = 0;
+if (total &gt;= 50)
+    descuento = total * 0.10;
+// mostrar productos, total,
+// mayor y total - descuento</code></pre></div></div></div><div class="solcode" hidden><pre class="code"><code>double total = 0, mayor = 0;
+int productos = 0;
+for (double precio = double.Parse(Console.ReadLine());
+     precio != 0;
+     precio = double.Parse(Console.ReadLine()))
+{
+    total += precio;
+    productos++;
+    if (precio &gt; mayor) mayor = precio;
+}</code></pre><div class="note"><div class="card "><p class="mid" style="font-size:1.2rem">Inicio: leer el primer precio. Avance: leer el siguiente.</p></div><div class="card"><span class="tag">Al final, igual en las tres</span><pre class="code sm" style="flex:none"><code>double descuento = 0;
+if (total &gt;= 50)
+    descuento = total * 0.10;
+// mostrar productos, total,
+// mayor y total - descuento</code></pre></div></div></div></div>
+
+
+<div class="idx" id="idx" hidden></div>
+<div class="jump" id="jump" hidden></div>
+<footer class="bottom">
+  <div class="bar"><i></i></div>
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> avanzar · <kbd>P</kbd> pizarra · <kbd>T</kbd> cronómetro · <kbd>I</kbd> índice · <kbd>F</kbd> pantalla completa · número + <kbd>Enter</kbd> para ir a una diapositiva</span>
+  <span class="count"><input class="goto" id="goto" inputmode="numeric" autocomplete="off" aria-label="Ir a la diapositiva número" value="1"> / <span id="ctotal">8</span></span>
+  <button class="nbtn" id="prev" type="button" aria-label="Anterior"><svg><use href="#i-arrow-l"/></svg></button>
+  <button class="nbtn go" id="next" type="button" aria-label="Siguiente"><svg><use href="#i-arrow-r"/></svg></button>
+</footer>
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

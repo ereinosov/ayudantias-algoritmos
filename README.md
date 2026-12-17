@@ -40,7 +40,8 @@
 | **Semana 5** | Estructuras condicionales. |
 | **Semana 6** | Estructuras repetitivas, con la presentación de clase (`semana-06/clase/`). |
 | **Semana 7** | Estructuras combinadas: `for`, `do-while` y ciclos anidados, con la presentación de clase (`semana-07/clase/`). |
-| **Semanas 8 a 18** | Próximamente. Se publican a medida que avanza el curso. |
+| **Semana 8** | Repaso de `for` y `do-while`, con `Random` como extra, y la presentación de clase (`semana-08/clase/`). |
+| **Semanas 9 a 18** | Próximamente. Se publican a medida que avanza el curso. |
 
 La portada destaca siempre la semana en curso (se calcula por fecha) y agrupa lo anterior en «Para repasar».
 
@@ -71,8 +72,11 @@ ayudantias-algoritmos/
 │   └── clase/              Presentación de clase (diapositivas)
 ├── semana-07/              Estructuras combinadas
 │   └── clase/              Presentación de clase (diapositivas)
+├── semana-08/              Repaso: for y do-while
+│   └── clase/              Presentación de clase (diapositivas)
 ├── ejercicios/
-│   └── semana7/            Código en C# de los ejercicios (un archivo por problema)
+│   ├── semana7/            Código en C# de los ejercicios (un archivo por problema)
+│   └── semana8/            Código en C# de los ejercicios de la semana 8
 ├── assets/
 │   ├── style.css           Estilos y tema claro/oscuro
 │   ├── app.js              Navegación, preguntas, pistas y progreso
