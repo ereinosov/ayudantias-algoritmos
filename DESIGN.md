@@ -96,19 +96,20 @@ Space Grotesk en títulos, Inter en el texto, JetBrains Mono solo para código y
 
 ## Layout
 
-- **Barra superior fija:** logotipo con el nombre completo de la asignatura ("Algoritmos y Lógica de Programación · Ayudantías de cátedra"), enlace a Fundamentos, menú "Semanas", una insignia con las iniciales y el nombre del ayudante (Eduardo Reinoso) y el selector de tema.
+- **Barra superior fija:** logotipo con el nombre completo de la asignatura ("Algoritmos y Lógica de Programación · Ayudantías de cátedra"), enlaces a Cronograma y Fundamentos, menú "Semanas" y el selector de tema. Hasta 900 px, los enlaces pasan al botón de menú y la barra queda en una sola fila.
 - **Costados:** un fondo fijo de símbolos de código (llaves, `</>`, `if`, `==`, rombos de decisión) a baja opacidad, visible solo fuera de la columna central, para que los lados no se sientan vacíos en pantallas anchas.
 - **Íconos:** solo SVG de trazo (sprite en cada página); nunca emojis. Se usan en pestañas, pasos, tarjetas, botones y respuestas.
-- **Pestañas:** Pistas, Casos de prueba y Solución son una fila fija sin barra de desplazamiento.
-- **Portada (semana en curso):** "Empieza aquí" muestra siempre la semana en curso, calculada por fecha (la semana 1 empezó el 26 oct 2026), en una tarjeta azul marino con la etiqueta "Esta semana", su progreso y un acceso a la presentación de clase. Si esa semana aún no está publicada, destaca la última publicada. El contenido anterior (Fundamentos y semanas previas) va en "Para repasar", con la etiqueta "Contenido previo" en el encabezado y una fila por unidad (nombre de la unidad a la izquierda, tarjetas del mismo tamaño a la derecha) con su progreso; una semana completa muestra un check. En móvil la unidad pasa arriba y las tarjetas se apilan. "Próximamente" sigue agrupado por unidad.
-- **Portada:** deja claro que es el sitio de recursos de las ayudantías. A la izquierda, título ("Aprende a resolver problemas con lógica y código"), descripción, pasos de trabajo y progreso; a la derecha, "Empieza aquí" con Fundamentos y las semanas disponibles. Debajo, **Próximamente**: una tarjeta por unidad con "Ver más" para los temas. Lo mismo dentro del menú "Semanas".
+- **Pestañas:** Tu código, Pistas y Solución son una fila fija sin barra de desplazamiento.
+- **Portada:** a la izquierda, título, descripción, pasos de trabajo y progreso; a la derecha, la tarjeta azul de **Esta semana** (calculada por fecha; la semana 1 empezó el 26 oct 2026) con tema, evaluación si la hay y accesos al material. Si la semana aún no está publicada, la tarjeta sigue mostrando su tema y ofrece el material más reciente. Debajo, **Lo que viene** (tres semanas; si la próxima evaluación queda más lejos, ocupa el tercer lugar) y **Material para practicar** (una tarjeta por semana publicada, de la más nueva a la más antigua, y Fundamentos).
+- **Cronograma (`cronograma/`):** las 18 semanas por unidad. Franja de semanas como índice, las cuatro evaluaciones y la lista semana a semana. Jerarquía: primero tema y evaluación (naranja, con bandera); tareas, prácticas y ejercicios van en texto secundario porque pueden cambiar. La semana en curso va en azul marino.
+- **Datos del curso:** todo sale de `WEEKS` en `assets/app.js` (temas, actividades, qué está publicado). El Parcial 2 va en la semana 9, cuando se tomó; los demás siguen el sílabo. Para probar otra fecha: `?hoy=2027-01-12`.
 - **Pie:** nombre de la ayudantía, ayudante y etiquetas (UTEQ, Facultad, Carrera, Paralelo, periodo).
 - **Semana:** pasos Ejemplo, Preguntas, Problema 1, Problema 2 y Fin, en dos columnas.
   - Ejemplo: viñetas esenciales y ejemplo explicado en C# línea por línea.
   - Preguntas: opción múltiple una a una; el código de cada pregunta va en el panel derecho y la explicación aparece al responder.
-  - Problemas: enunciado a la izquierda; pestañas Pistas, Casos de prueba y Solución a la derecha.
+  - Problemas: enunciado y casos de prueba a la izquierda, siempre a la vista y con casillas para marcar los que pasan; pestañas Tu código, Pistas y Solución a la derecha.
 - **Fundamentos** (Unidad 1 resumida): cuatro temas; cada uno con viñetas y pestañas Ejemplo en C#, Pregunta rápida y Problema.
-- **Móvil:** una columna; los enlaces pasan a una segunda fila de la barra.
+- **Móvil:** una columna; los pasos se desplazan en una fila; en Preguntas, el código va antes de las opciones.
 
 ## Elevation & Depth
 
@@ -120,7 +121,7 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 
 ## Components
 
-- **Progreso:** botón "Lo resolví" en cada problema; las preguntas se marcan solas al terminar. Se guarda solo en el navegador (`localStorage`, con respaldo en memoria).
+- **Progreso:** botón "Lo resolví" en cada problema; las preguntas se marcan solas con 3 aciertos de 4 y se pueden reintentar. Se guarda solo en el navegador (`localStorage`, con respaldo en memoria).
 - **Movimiento (reglas de Kowalski):**
   - Solo `transform` y `opacity`; nunca `transition: all`; nada nace desde `scale(0)`.
   - Curva `cubic-bezier(0.23,1,0.32,1)`; interfaz entre 120 y 260 ms.
@@ -140,14 +141,14 @@ Plano en reposo: borde de 1 px y capas tonales. La sombra solo aparece al pasar 
 - Claro: arena (paper #e8dcc9) con tarjetas crema (#f7f1e6) y campos (#efe6d5) más oscuros que la tarjeta. Nunca blanco sobre blanco.
 - Tema: solo claro y oscuro; sin elección sigue al sistema.
 - Barra superior con la marca y la navegación; el ayudante aparece en el pie, en una línea discreta, junto a badges con acento.
-- Portada: contenido hasta 1360 px, fila de tres fichas (ejemplo, preguntas, problemas) y tarjetas anchas.
+- Portada: contenido hasta 1360 px.
 - Fondo lateral: símbolos de código en tres capas (azul, naranja, celeste) y un resplandor suave, solo fuera de la columna central.
 - "Lo resolví" vive dentro del problema (en Fundamentos, en la pestaña Problema). Cada problema tiene una caja "Tu código" que se guarda en el navegador.
 - Los ejemplos usan nombres ficticios, nunca el del ayudante.
 
 ## Efectos de temporada
 
-`assets/navidad.js` y `navidad.css` añaden luces bajo la barra superior y nieve ligera (canvas). Se activan solos del 1 de dic al 6 de ene (`?navidad=1` para probar fuera de fecha), respetan `prefers-reduced-motion`, se apagan con el botón de copo (o la tecla N en la presentación) y se cargan desde `app.js` y `slides.js`. Para quitarlos: borrar los dos archivos y la última línea de cada script.
+`assets/navidad.js` y `navidad.css` añaden luces bajo la barra superior y nieve ligera (canvas). Se activan solos del 1 de dic al 6 de ene (`?navidad=1` para probar fuera de fecha), respetan `prefers-reduced-motion`, no tienen botón para apagarlos y se cargan desde `app.js` y `slides.js`. Para quitarlos: borrar los dos archivos y la última línea de cada script.
 
 ## Pizarra en las presentaciones
 
@@ -155,3 +156,11 @@ Para sesiones presenciales donde se explica a mano sobre la proyección:
 
 - **Tecla P:** tapa la diapositiva con un fondo claro liso (`.pizarra`, creado por `slides.js`). P, Esc o un clic vuelven a la diapositiva.
 - **Diapositiva de ejemplo en la pizarra:** el enunciado va en una franja arriba (`.stm`) y debajo queda un recuadro claro (`.board`) con tres columnas guía (`.board.g3`) para resolverlo a mano antes de mostrar la solución. El recuadro es siempre claro, también en tema oscuro, para que se pueda escribir encima.
+
+## Accesibilidad y editor
+
+- Zona táctil de 44 px en controles principales; texto con contraste ≥ 4.5:1; ningún estado depende solo del color.
+- Enlace «Saltar al contenido», un solo `main`, títulos en orden. Al cambiar de paso, responder o pedir una pista, el foco pasa al contenido nuevo.
+- Las flechas cambian de paso solo fuera del editor, las tablas y el código.
+- **Editor:** números de línea, sangría automática, Tab y Mayús + Tab, Copiar y Borrar (con Deshacer). Esc y luego Tab sale del editor. En pantallas táctiles aparece una fila de símbolos. No ejecuta código.
+- Se guarda en `localStorage`: `aa-prog` (avance), `aa-code` (código), `aa-casos` (casos) y `aa-quiz` (respuestas).

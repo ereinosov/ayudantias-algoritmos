@@ -1,104 +1,133 @@
+<a href="https://ereinosov.github.io/ayudantias-algoritmos/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/portada-dark.svg">
+  <img src="assets/readme/portada-light.svg" alt="Algoritmos y Lógica de Programación. Ayudantías de cátedra: ejemplos en C#, preguntas y problemas con pistas." width="100%">
+</picture>
+</a>
+
 <div align="center">
+<br>
 
-# Ayudantías de Algoritmos y Lógica de Programación
+<a href="https://ereinosov.github.io/ayudantias-algoritmos/"><img src="assets/readme/boton-sitio.svg" alt="Abrir el sitio" height="46"></a>&nbsp;&nbsp;<a href="https://ereinosov.github.io/ayudantias-algoritmos/cronograma/"><img src="assets/readme/boton-cronograma.svg" alt="Ver cronograma" height="46"></a>
 
-**Ejemplos en C#, preguntas y problemas con pistas, semana a semana.**
-
-[![Abrir el sitio](https://img.shields.io/badge/ABRIR_EL_SITIO-153780?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0TTEzIDZsNiA2LTYgNiIvPjwvc3ZnPg%3D%3D&logoColor=white)](https://ereinosov.github.io/ayudantias-algoritmos/)
-
-![Ayudante](https://img.shields.io/badge/Ayudante_de_cátedra-Eduardo_Reinoso-153780?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iOCIgcj0iNCIvPjxwYXRoIGQ9Ik00IDIxYzAtNC40IDMuNi03IDgtN3M4IDIuNiA4IDciLz48L3N2Zz4%3D&logoColor=white)
-![Asignatura](https://img.shields.io/badge/Asignatura-Algoritmos_y_Lógica_de_Programación-0b6e99?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVhMiAyIDAgMCAxIDItMmgxM3YxNkg2YTIgMiAwIDAgMC0yIDJWNXoiLz48cGF0aCBkPSJNMTkgMTl2Mkg2Ii8%2BPC9zdmc%2B&logoColor=white)
-
-![UTEQ](https://img.shields.io/badge/Universidad-UTEQ-153780?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDEwbDktNiA5IDYiLz48cGF0aCBkPSJNNSAxMHY4TTkuNSAxMHY4TTE0LjUgMTB2OE0xOSAxMHY4TTMgMjFoMTgiLz48L3N2Zz4%3D&logoColor=white)
-![Facultad](https://img.shields.io/badge/Facultad-Ciencias_de_la_Computación-4a7fd1?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgcng9IjIiLz48cGF0aCBkPSJNOCAyMGg4TTEyIDE2djQiLz48L3N2Zz4%3D&logoColor=white)
-![Carrera](https://img.shields.io/badge/Carrera-Software-0f2d56?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDhsLTQgNCA0IDRNMTYgOGw0IDQtNCA0TTEzLjUgNWwtMyAxNCIvPjwvc3ZnPg%3D%3D&logoColor=white)
-![Paralelo](https://img.shields.io/badge/Paralelo-A-f05a28?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjkiIGN5PSI4IiByPSIzLjUiLz48cGF0aCBkPSJNMi41IDIwYzAtMy42IDIuOS02IDYuNS02czYuNSAyLjQgNi41IDYiLz48cGF0aCBkPSJNMTYgNC42YTMuNSAzLjUgMCAwIDEgMCA2LjhNMTggMTQuM2MyLjIuNyAzLjUgMi42IDMuNSA1LjciLz48L3N2Zz4%3D&logoColor=white)
-![SPA](https://img.shields.io/badge/SPA-2026--2027-2e8b4f?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNMyAxMGgxOE04IDN2NE0xNiAzdjQiLz48L3N2Zz4%3D&logoColor=white)
+<img src="assets/readme/dato-ayudante.svg" alt="Ayudante: Eduardo Reinoso" height="26">
+<img src="assets/readme/dato-uteq.svg" alt="UTEQ, Facultad de Ciencias de la Computación" height="26">
+<img src="assets/readme/dato-carrera.svg" alt="Carrera de Software" height="26">
+<img src="assets/readme/dato-paralelo.svg" alt="Paralelo A" height="26">
+<img src="assets/readme/dato-spa.svg" alt="SPA 2026-2027" height="26">
 
 </div>
 
----
+## Cómo funciona cada semana
 
-## Acceder al sitio
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/recorrido-dark.svg">
+  <img src="assets/readme/recorrido-light.svg" alt="Resumen con un ejemplo en C#, cuatro preguntas con explicación, problemas con pistas y casos de prueba, y comparación de soluciones." width="100%">
+</picture>
 
-| | |
-|---|---|
-| **Enlace** | <https://ereinosov.github.io/ayudantias-algoritmos/> |
-| **Desde el celular** | Escanea el código QR o abre el enlace. No necesitas instalar nada ni crear una cuenta. |
+<p></p>
 
-<div align="center">
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/captura-reto.png" alt="Un problema con sus casos de prueba a la izquierda y el editor de código a la derecha"></td>
+    <td width="50%"><img src="assets/readme/captura-oscuro.png" alt="Pregunta de opción múltiple con su código, en tema oscuro"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Problemas.</b> Los casos de prueba quedan junto al enunciado y se marcan los que pasan. Las pistas salen de a una. El código se escribe en la página y se ejecuta en tu propio editor de C#.</td>
+    <td valign="top"><b>Preguntas.</b> Cada respuesta trae su explicación. Se pueden reintentar y cuentan como resueltas con 3 aciertos de 4.</td>
+  </tr>
+</table>
 
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https://ereinosov.github.io/ayudantias-algoritmos/" alt="Código QR del sitio" width="180">
+El avance y el código se guardan solo en el navegador: sin cuentas ni instalación.
 
-</div>
+## Contenido
 
-## Qué encuentras
+| Semana | Tema | Practicar | Diapositivas | Código en C# |
+|:---:|---|:---:|:---:|:---:|
+| 1 a 4 | Fundamentos | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/fundamentos/) | | |
+| 5 | Estructuras condicionales | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-05/) | | |
+| 6 | Estructuras repetitivas | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-06/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-06/clase/) | |
+| 7 | Estructuras combinadas | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-07/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-07/clase/) | [`semana7`](ejercicios/semana7) |
+| 8 | Repaso: `for` y `do-while` | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-08/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-08/clase/) | [`semana8`](ejercicios/semana8) |
 
-| Sección | Contenido |
-|---|---|
-| **Fundamentos** | Lo esencial de las semanas 1 a 4 en cuatro temas cortos: pensar antes de programar, tipos de datos, evaluar expresiones y encontrar errores. |
-| **Semana 5** | Estructuras condicionales. |
-| **Semana 6** | Estructuras repetitivas, con la presentación de clase (`semana-06/clase/`). |
-| **Semana 7** | Estructuras combinadas: `for`, `do-while` y ciclos anidados, con la presentación de clase (`semana-07/clase/`). |
-| **Semana 8** | Repaso de `for` y `do-while`, con `Random` como extra, y la presentación de clase (`semana-08/clase/`). |
-| **Semanas 9 a 18** | Próximamente. Se publican a medida que avanza el curso. |
+Las semanas 9 a 18 se publican a medida que avanza el curso.
 
-La portada destaca siempre la semana en curso (se calcula por fecha) y agrupa lo anterior en «Para repasar».
+## El semestre
 
-Cada semana sigue el mismo recorrido:
+<a href="https://ereinosov.github.io/ayudantias-algoritmos/cronograma/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/semestre-dark.svg">
+  <img src="assets/readme/semestre-light.svg" alt="Las 18 semanas agrupadas en cuatro unidades. Parcial 1 en la semana 4, Parcial 2 en la 9, Parcial 3 en la 12 y Parcial 4 en la 16." width="100%">
+</picture>
+</a>
 
-1. **Ejemplo:** un programa en C# explicado línea por línea.
-2. **Preguntas:** cuatro preguntas de opción múltiple con retroalimentación.
-3. **Problema 1:** el más fácil.
-4. **Problema 2:** el más difícil.
+El [cronograma](https://ereinosov.github.io/ayudantias-algoritmos/cronograma/) detalla fechas, temas y actividades de cada semana.
 
-En cada problema primero escribes tu código en la caja de texto, pides pistas solo si te trabas y al final comparas con las soluciones. Hay más de una forma correcta de resolverlos.
+## Abrir en el celular
 
-## Características
+<table>
+  <tr>
+    <td width="190" align="center"><img src="assets/readme/qr.svg" alt="Código QR del sitio" width="165"></td>
+    <td>Escanea el código o entra a<br><b><a href="https://ereinosov.github.io/ayudantias-algoritmos/">ereinosov.github.io/ayudantias-algoritmos</a></b><br><br>En pantallas táctiles, el editor muestra una fila con los símbolos de C#: <code>{ } ( ) ; &lt; &gt;</code></td>
+  </tr>
+</table>
 
-- Tu avance y el código que escribes se guardan solo en tu navegador, sin cuentas ni servidores.
-- Pistas progresivas: salen de a una.
-- Casos de prueba para comprobar tu solución.
-- Teclado: las flechas cambian de paso y de pestaña.
+## Para quien edite el sitio
 
-## Estructura del repositorio
+Es un sitio estático en HTML, CSS y JavaScript, sin dependencias que instalar.
 
-```text
-ayudantias-algoritmos/
-├── index.html              Portada
-├── fundamentos/            Unidad 1 resumida
-├── semana-05/              Estructuras condicionales
-├── semana-06/              Estructuras repetitivas
-│   └── clase/              Presentación de clase (diapositivas)
-├── semana-07/              Estructuras combinadas
-│   └── clase/              Presentación de clase (diapositivas)
-├── semana-08/              Repaso: for y do-while
-│   └── clase/              Presentación de clase (diapositivas)
-├── ejercicios/
-│   ├── semana7/            Código en C# de los ejercicios (un archivo por problema)
-│   └── semana8/            Código en C# de los ejercicios de la semana 8
-├── assets/
-│   ├── style.css           Estilos y tema claro/oscuro
-│   ├── app.js              Navegación, preguntas, pistas y progreso
-│   ├── slides.css          Estilos de las presentaciones de clase
-│   └── slides.js           Navegación, cronómetro e índice de las presentaciones
-└── DESIGN.md               Sistema de diseño (colores, tipografía, movimiento)
-```
+<details>
+<summary><b>Ejecutarlo en tu computadora</b></summary>
 
-## Ejecutarlo en tu computadora
+<br>
 
-Es un sitio estático. Basta con abrir `index.html` en el navegador, o servirlo con cualquier servidor local:
+Abre `index.html` en el navegador o usa un servidor local desde la carpeta del repositorio:
 
 ```bash
-# En la carpeta del repositorio
 python -m http.server 8000
 # Luego abre http://localhost:8000
 ```
 
+</details>
+
+<details>
+<summary><b>Estructura del repositorio</b></summary>
+
+<br>
+
+```text
+ayudantias-algoritmos/
+├── index.html              Portada
+├── cronograma/             Cronograma de las 18 semanas
+├── fundamentos/            Unidad 1 resumida
+├── semana-05/ … semana-08/ Una carpeta por semana
+│   └── clase/              Diapositivas (desde la semana 6)
+├── ejercicios/             Soluciones en C#, un archivo por problema
+├── assets/
+│   ├── style.css           Estilos y tema claro/oscuro
+│   ├── app.js              Datos del curso, cronograma, preguntas, editor y progreso
+│   ├── slides.css, slides.js   Presentaciones de clase
+│   └── readme/             Imágenes de este archivo
+└── DESIGN.md               Sistema de diseño
+```
+
+</details>
+
+<details>
+<summary><b>Publicar una semana nueva</b></summary>
+
+<br>
+
+1. Crea `semana-NN/index.html` a partir de la semana anterior y cambia `data-week` y `data-total`.
+2. En `WEEKS`, dentro de `assets/app.js`, agrega a esa semana `ready: 1` y `total` (preguntas + problemas). Si tiene diapositivas, también `slides: 1`.
+3. La portada, el menú y el cronograma se actualizan solos.
+
+Colores, tipografía y componentes: [DESIGN.md](DESIGN.md).
+
+</details>
+
 ---
 
 <div align="center">
-
-<sub>Hecho para las ayudantías de **Algoritmos y Lógica de Programación** · UTEQ · SPA 2026-2027</sub>
-
+<sub>Algoritmos y Lógica de Programación · UTEQ · SPA 2026-2027 · <a href="LICENSE">Licencia MIT</a></sub>
 </div>

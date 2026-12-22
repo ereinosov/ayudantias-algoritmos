@@ -1,6 +1,6 @@
 /* Efectos navideños sutiles: luces bajo la barra superior y nieve ligera.
    - Activos solos del 1 de diciembre al 6 de enero. Para probarlos fuera de fecha: añade ?navidad=1 a la URL.
-   - El botón de copo (o la tecla N en la presentación) los apaga o enciende; se recuerda en este navegador.
+   - No tienen botón para apagarlos: se quitan solos el 7 de enero. Si el sistema pide reducir el movimiento, no hay nieve ni parpadeo.
    - Para quitarlos del todo: borra navidad.js y navidad.css y las dos líneas "navidad" de app.js y slides.js. */
 (function () {
   var d = new Date(), m = d.getMonth(), day = d.getDate();
@@ -8,10 +8,6 @@
   var q = location.search.indexOf('navidad=1') >= 0;
   if (!inSeason && !q) return;
 
-  var KEY = 'aa-navidad';
-  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  var on = saved() !== 'off';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isSlides = !!document.querySelector('.slide');
   var top = document.getElementById('top');
@@ -67,23 +63,8 @@
     raf = requestAnimationFrame(frame);
   }
   function startSnow() { if (still || raf) return; t0 = performance.now(); raf = requestAnimationFrame(frame); }
-  function stopSnow() { if (raf) cancelAnimationFrame(raf); raf = 0; cx.clearRect(0, 0, W, H); }
   size(); window.addEventListener('resize', function () { size(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else if (on) startSnow(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else startSnow(); });
 
-  /* ---- Interruptor ---- */
-  var icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>';
-  var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'xm-btn' + (top ? '' : ' fixed'); btn.innerHTML = icon;
-  btn.title = 'Efectos navideños'; btn.setAttribute('aria-label', 'Efectos navideños');
-  function apply() {
-    lights.style.display = on ? '' : 'none'; cv.style.display = on ? '' : 'none';
-    btn.setAttribute('aria-pressed', on);
-    if (on) startSnow(); else stopSnow();
-  }
-  function toggle() { on = !on; save(on ? 'on' : 'off'); apply(); }
-  btn.addEventListener('click', toggle);
-  if (top) { var th = top.querySelector('.theme'); top.insertBefore(btn, th || null); } else if (!isSlides) document.body.appendChild(btn);   // en la presentación solo la tecla N
-  if (isSlides) document.addEventListener('keydown', function (e) { if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) toggle(); });
-  apply();
+  startSnow();
 })();
