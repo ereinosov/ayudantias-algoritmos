@@ -1,6 +1,7 @@
 ﻿// Ejercicio guiado · El bus de la universidad (Random + while + for)
-// Un bus tiene 30 asientos. En cada parada suben entre 1 y 8 estudiantes y sale cuando se llena.
-// Simula 5 viajes: muestra las paradas de cada uno y el promedio.
+// Un bus de 30 asientos sale vacío a recoger estudiantes. En cada parada esperan entre 1 y 8.
+// Nadie se baja antes de llegar y nadie viaja de pie: si no caben todos, suben los que alcanzan y el resto se queda.
+// ¿En cuántas paradas se llena? Simula 5 viajes: muestra las paradas de cada uno y el promedio.
 //
 // Versiones: A = while dentro de for
 //            B = igual, con break (ruptura de ciclos)

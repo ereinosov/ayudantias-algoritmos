@@ -127,18 +127,17 @@ while (k &lt; 3)
 
 <section class="slide" data-title="Ejercicio: el bus de la universidad">
   <header class="sh"><span class="chip comp"><svg><use href="#i-board"/></svg>Ejercicio guiado</span><span class="sec">Random · while · for</span><button type="button" class="sol-btn" data-sol="sol-bus"><svg><use href="#i-check"/></svg>Ver pasos</button></header>
-  <div class="stm"><h2 style="font-size:2.3rem">El bus de<br><em>la universidad</em></h2><p class="mid">Un bus tiene 30 asientos. En cada parada suben entre 1 y 8 estudiantes y sale cuando se llena. Simula 5 viajes: muestra las paradas de cada uno y el promedio.</p></div>
-  <div class="board g3"><span>¿Qué se repite y cuántas veces?</span><span>¿Qué se reinicia en cada viaje?</span><span>¿Y si suben más de los que caben?</span></div>
+  <div class="stm"><h2 style="font-size:2.3rem">El bus de<br><em>la universidad</em></h2><p class="mid" style="font-size:1.3rem">Un bus de <b>30 asientos</b> sale vacío a recoger estudiantes. En cada parada esperan entre <b>1 y 8</b>. Nadie se baja antes de llegar y nadie viaja de pie: si no caben todos, suben los que alcanzan y el resto se queda. ¿En cuántas paradas se llena? Simula <b>5 viajes</b>: muestra las paradas de cada uno y el promedio.</p></div>
+  <div class="body c3 asks"><button type="button" class="ask" aria-expanded="false"><span class="ask-q">¿Qué se repite y cuántas veces?</span><span class="ask-h">Clic para ver</span><span class="ask-a" hidden><b>Viajes:</b> son 5, <code>for</code>.<br><b>Paradas:</b> no se sabe cuántas, hasta que se llene, <code>while</code>.</span></button><button type="button" class="ask" aria-expanded="false"><span class="ask-q">¿Qué se reinicia en cada viaje?</span><span class="ask-h">Clic para ver</span><span class="ask-a" hidden><code>ocupados</code> y <code>paradas</code> vuelven a&nbsp;0.<br><code>total</code> no: junta las paradas de los 5 viajes.</span></button><button type="button" class="ask" aria-expanded="false"><span class="ask-q">¿Y si esperan más de los que caben?</span><span class="ask-h">Clic para ver</span><span class="ask-a" hidden>Quedan <code>30 - ocupados</code> asientos. Si esperan más, suben solo esos.</span></button></div>
 </section>
 
 <section class="slide" data-title="Reto: la bodega de agua">
   <header class="sh"><span class="chip turno"><svg><use href="#i-pencil"/></svg>Reto para la casa</span><span class="sec">Random · for · while</span></header>
-  <h2 style="font-size:2.8rem">La bodega de <em>agua</em></h2>
-  <div class="body c2"><div class="col" style="justify-content:center">
-    <p class="mid">Una tienda empieza con <b>40</b> botellas. Lee <b>n</b> y simula n días:</p>
-    <ul class="agenda reto"><li>Cada día piden entre 5 y 20 botellas (Random).</li><li>Si no alcanza, vende lo que hay. El resto es venta perdida.</li><li>Al cerrar, si quedan menos de 15, compra cajas de 12 hasta tener al menos 40.</li></ul>
-    <p class="mid">Muestra vendidas, perdidas, cajas y stock final.</p></div>
-  <div class="col" style="justify-content:center"><span class="cap">Prueba tu lógica con estos pedidos fijos</span><table class="trace compact"><tr><th>Pedidos</th><th>Vendidas</th><th>Perdidas</th><th>Cajas</th><th>Stock</th></tr><tr><td>10</td><td>10</td><td>0</td><td>0</td><td>30</td></tr><tr><td>20, 18, 10</td><td>48</td><td>0</td><td>4</td><td>40</td></tr><tr><td>20, 5, 20</td><td>40</td><td>5</td><td>4</td><td>48</td></tr><tr><td>15, 12, 20, 9</td><td>56</td><td>0</td><td>3</td><td>20</td></tr></table></div></div>
+  <h2 style="font-size:2.3rem">La bodega de <em>agua</em></h2>
+  <div class="body cq"><div class="col" style="justify-content:center">
+    <p class="mid" style="font-size:1.15rem">Una tienda empieza con <b>40</b> botellas de agua. Lee <b>n</b> y simula n días:</p>
+    <ul class="agenda reto"><li><span>Cada día piden en total entre 5 y 20 botellas (Random, ambos incluidos).</span></li><li><span>Si no alcanza, vende las que hay. Las que faltaron son <b>perdidas</b>: no se entregan otro día.</span></li><li><span>Al cerrar, si quedan <b>menos de 15</b>, compra cajas de 12, una por una, hasta tener <b>40 o más</b>. Se venden desde el día siguiente.</span></li></ul></div>
+  <div class="col" style="justify-content:center"><span class="cap">Prueba tu lógica con pedidos fijos, uno por día</span><table class="trace compact" style="font-size:.95rem"><tr><th>Pedidos</th><th>Vendidas</th><th>Perdidas</th><th>Cajas</th><th>Stock</th></tr><tr><td>10</td><td>10</td><td>0</td><td>0</td><td>30</td></tr><tr><td>20, 18, 10</td><td>48</td><td>0</td><td>4</td><td>40</td></tr><tr><td>20, 5, 20</td><td>40</td><td>5</td><td>4</td><td>48</td></tr><tr><td>15, 12, 20, 9</td><td>56</td><td>0</td><td>3</td><td>20</td></tr></table><p class="mid" style="font-size:1.15rem">Al final de los n días, muestra botellas vendidas, botellas perdidas, cajas compradas y stock (con la última compra incluida).</p></div></div>
 </section>
 
 <section class="slide" data-title="Gracias">

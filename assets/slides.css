@@ -256,13 +256,22 @@ table.trace.compact td{padding:.28rem .8rem}
 .mcell b{display:grid;font:700 1.5rem var(--display);color:var(--sun)}
 .mcell b i{grid-area:1/1;font-style:normal}
 .mcell b:has(.vis) i:first-child{opacity:0}
-.agenda.reto li{font:500 1.25rem/1.35 var(--body);align-items:baseline}
+.agenda.reto li{font:500 1.15rem/1.35 var(--body);align-items:baseline}
 .solov .solcode.half{grid-template-columns:1fr 1fr}
 .solov pre.code.lg.keep,.solov .half pre.code.lg{font-size:1.3rem}
 .solov pre.code.md.keep{font-size:.96rem}
 .solov pre.code.xs.keep{font-size:.9rem;line-height:1.36;padding:.6rem 1.3rem}
 .soltabs button,.sol-close{white-space:nowrap}
 table.trace{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+
+/* ---- Tarjetas de pregunta: un clic muestra u oculta la sugerencia ---- */
+.ask{display:flex;flex-direction:column;justify-content:center;gap:.7rem;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:.8rem 1.4rem;color:var(--ink);min-width:0}
+.ask-q{font:700 1.45rem/1.15 var(--display)}
+.ask-h{font:600 1rem var(--body);color:var(--muted)}
+.ask-a{font:500 1.15rem/1.4 var(--body)}
+.ask[aria-expanded="true"]{background:var(--sun-soft);color:var(--sun-ink);border-color:var(--sun)}
+.ask[aria-expanded="true"] .ask-h{display:none}
+@media (hover:hover) and (pointer:fine){.ask:hover{border-color:var(--ptext)}}
 
 /* ---- Celular: una columna, desplazamiento vertical y código con scroll horizontal ---- */
 @media (max-width:760px), (max-height:500px){

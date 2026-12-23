@@ -145,6 +145,14 @@
     o.querySelector('.sol-close').addEventListener('click', closeSol);
   });
 
+  /* ---- Tarjetas de pregunta (.ask): un clic muestra u oculta la sugerencia ---- */
+  [].forEach.call(document.querySelectorAll('.ask'), function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.querySelector('.ask-a').hidden = !on;
+    });
+  });
+
   /* ---- Tema ---- */
   var tbs = document.querySelectorAll('.theme button');
   function mode() { var t = document.documentElement.dataset.theme; return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }

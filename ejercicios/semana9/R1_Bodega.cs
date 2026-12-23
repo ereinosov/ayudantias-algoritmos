@@ -1,8 +1,11 @@
 ﻿// Reto · La bodega de agua (Random + for + while)
-// Una tienda empieza con 40 botellas. Lee n y simula n días: cada día piden entre 5 y 20 (Random).
-// Si no alcanza, vende lo que hay y el resto es venta perdida.
-// Al cerrar el día, si quedan menos de 15, compra cajas de 12 hasta tener al menos 40.
-// Muestra el total vendido, las ventas perdidas y las cajas compradas.
+// Una tienda empieza con 40 botellas de agua. Lee n (1 o más) y simula n días:
+// - Cada día piden, en total, entre 5 y 20 botellas (Random, ambos incluidos).
+// - Si no alcanza, se venden las que hay. Las que faltaron son perdidas: no se entregan otro día.
+// - Al cerrar, si quedan menos de 15 (con 15 exactas no), se compran cajas de 12, una por una,
+//   hasta tener 40 o más. Lo comprado se vende desde el día siguiente.
+// - Lo que sobra de un día pasa al siguiente.
+// Al final muestra botellas vendidas, botellas perdidas, cajas compradas y stock (con la última compra incluida).
 //
 // Pedidos por día      →  Vendidas · Perdidas · Cajas · Stock final
 //   10                 →  10 · 0 · 0 · 30
