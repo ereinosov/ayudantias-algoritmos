@@ -15,7 +15,7 @@
     { n: 6, u: 2, t: 'Estructuras repetitivas', act: [['pr', 'Práctica 2: Estructuras repetitivas']], ready: 1, total: 5, slides: 1 },
     { n: 7, u: 2, t: 'Estructuras combinadas', ready: 1, total: 3, slides: 1 },
     { n: 8, u: 2, t: 'Refuerzo de contenidos', d: 'En la ayudantía: repaso de for y do-while.', m: 'Repaso: for y do-while', ready: 1, total: 3, slides: 1 },
-    { n: 9, u: 2, t: 'Ruptura de ciclos', act: [['ev', 'Parcial 2'], ['ej', 'Ejercicios de refuerzo']] },
+    { n: 9, u: 2, t: 'Ruptura de ciclos', d: 'En la ayudantía: preguntas para leer código.', m: 'Repaso: leer código', act: [['ev', 'Parcial 2'], ['ej', 'Ejercicios de refuerzo']], ready: 1, total: 2, slides: 1 },
     { n: 10, u: 3, t: 'Procedimientos y funciones', d: 'Principios y conceptos fundamentales.', act: [['ta', 'Tarea 3: Programas con funciones']] },
     { n: 11, u: 3, t: 'Parámetros y alcance de variables', act: [['pr', 'Práctica 3: Funciones']] },
     { n: 12, u: 3, t: 'Introducción a la recursividad', act: [['ev', 'Parcial 3']] },

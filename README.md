@@ -49,8 +49,9 @@ El avance y el código se guardan solo en el navegador: sin cuentas ni instalaci
 | 6 | Estructuras repetitivas | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-06/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-06/clase/) | |
 | 7 | Estructuras combinadas | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-07/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-07/clase/) | [`semana7`](ejercicios/semana7) |
 | 8 | Repaso: `for` y `do-while` | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-08/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-08/clase/) | [`semana8`](ejercicios/semana8) |
+| 9 | Repaso: leer código | [Abrir](https://ereinosov.github.io/ayudantias-algoritmos/semana-09/) | [Ver](https://ereinosov.github.io/ayudantias-algoritmos/semana-09/clase/) | [`semana9`](ejercicios/semana9) |
 
-Las semanas 9 a 18 se publican a medida que avanza el curso.
+Las semanas 10 a 18 se publican a medida que avanza el curso.
 
 ## El semestre
 
@@ -100,7 +101,7 @@ ayudantias-algoritmos/
 ├── index.html              Portada
 ├── cronograma/             Cronograma de las 18 semanas
 ├── fundamentos/            Unidad 1 resumida
-├── semana-05/ … semana-08/ Una carpeta por semana
+├── semana-05/ … semana-09/ Una carpeta por semana
 │   └── clase/              Diapositivas (desde la semana 6)
 ├── ejercicios/             Soluciones en C#, un archivo por problema
 ├── assets/

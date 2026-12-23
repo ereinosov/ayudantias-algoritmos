@@ -236,6 +236,34 @@ table.trace.compact td{padding:.28rem .8rem}
 .solov .note pre.code{font-size:.9rem}
 .solov .note{display:flex;flex-direction:column;justify-content:center;gap:1rem}
 
+/* ---- Preguntas tipo cuestionario (semana 9): código a la izquierda, opciones a la derecha ---- */
+.cq{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.timer + .sol-btn{margin-left:0}
+.cq pre.code{line-height:1.38}
+.cq pre.code.q12{font-size:1.08rem;padding:.8rem 1.3rem}
+.cq pre.code.q14{font-size:.94rem;padding:.7rem 1.3rem}
+.mrow + .qopts{gap:.4rem}
+.mrow + .qopts .qopt{padding:.25rem .9rem;font-size:1.2rem}
+.mrow + .qopts .qopt>b{width:1.9rem;height:1.9rem;font-size:1rem}
+.qopts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.qopt{position:relative;display:flex;align-items:center;gap:.9rem;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.55rem 1rem;font-size:1.35rem;line-height:1.25;font-weight:500}
+.qopt>b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primary-soft);color:var(--ptext);display:grid;place-items:center;font:700 1.1rem var(--display)}
+.qok{margin-left:auto;flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ok-ink);color:var(--ok-bg);display:grid;place-items:center}
+.qok svg{width:1.2rem;height:1.2rem;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.qopt:has(.qok.vis){background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-ink)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.mcell{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;font:700 1.25rem var(--mono)}
+.mcell b{display:grid;font:700 1.5rem var(--display);color:var(--sun)}
+.mcell b i{grid-area:1/1;font-style:normal}
+.mcell b:has(.vis) i:first-child{opacity:0}
+.agenda.reto li{font:500 1.25rem/1.35 var(--body);align-items:baseline}
+.solov .solcode.half{grid-template-columns:1fr 1fr}
+.solov pre.code.lg.keep,.solov .half pre.code.lg{font-size:1.3rem}
+.solov pre.code.md.keep{font-size:.96rem}
+.solov pre.code.xs.keep{font-size:.9rem;line-height:1.36;padding:.6rem 1.3rem}
+.soltabs button,.sol-close{white-space:nowrap}
+table.trace{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+
 /* ---- Celular: una columna, desplazamiento vertical y código con scroll horizontal ---- */
 @media (max-width:760px), (max-height:500px){
   html{font-size:15px}
@@ -272,4 +300,9 @@ table.trace.compact td{padding:.28rem .8rem}
   .soltabs button{font-size:.85rem;padding:.3rem .8rem}
   .solov .note{gap:.6rem}
   .idx{columns:1;padding:1rem}
+  .cq,.solov .solcode.half{display:flex!important;flex-direction:column}
+  .qopt{font-size:1rem;padding:.5rem .8rem}
+  .mcell{font-size:.95rem;padding:.5rem .7rem}
+  .agenda.reto li{font-size:1rem}
+  .solov pre.code[class]{font-size:.78rem!important}
 }
